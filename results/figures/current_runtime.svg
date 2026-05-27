@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="528" viewBox="0 0 1120 528" role="img" aria-label="Current Observed Runs: Mean Trial Runtime">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="42" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Current Observed Runs: Mean Trial Runtime</text>
+<text x="36" y="68" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Source: results/real_summary_h8_observed.csv; seconds per scenario.</text>
+<line x1="230" y1="94" x2="230" y2="478" stroke="#334155"/>
+<text x="216" y="130.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">Sanren</text>
+<rect x="230" y="112.0" width="636.9" height="24" rx="4" fill="#475569"/>
+<text x="874.9" y="129.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">42.2s</text>
+<text x="216" y="184.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">Amres</text>
+<rect x="230" y="166.0" width="637.2" height="24" rx="4" fill="#475569"/>
+<text x="875.2" y="183.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">42.3s</text>
+<text x="216" y="238.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">Fat-tree k=4</text>
+<rect x="230" y="220.0" width="641.4" height="24" rx="4" fill="#475569"/>
+<text x="879.4" y="237.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">42.5s</text>
+<text x="216" y="292.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">Carnet</text>
+<rect x="230" y="274.0" width="693.8" height="24" rx="4" fill="#475569"/>
+<text x="931.8" y="291.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">46.0s</text>
+<text x="216" y="346.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">WAN mesh 64</text>
+<rect x="230" y="328.0" width="824.0" height="24" rx="4" fill="#475569"/>
+<text x="1062.0" y="345.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">54.6s</text>
+<text x="216" y="400.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">Fat-tree k=6</text>
+<rect x="230" y="382.0" width="729.9" height="24" rx="4" fill="#475569"/>
+<text x="967.9" y="399.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">48.4s</text>
+<text x="216" y="454.0" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#111827">Spine-leaf 8x24</text>
+<rect x="230" y="436.0" width="710.5" height="24" rx="4" fill="#475569"/>
+<text x="948.5" y="453.0" font-family="Arial, sans-serif" font-size="12" fill="#334155">47.1s</text>
+</svg>

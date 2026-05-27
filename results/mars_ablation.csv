@@ -1,0 +1,11 @@
+topology,variant,trials,top1,top3,top5,mean_rank,reports,probes
+mesh,mars_full,6,1.0,1.0,1.0,1.0,11.5,0.0
+mesh,static_threshold,6,1.0,1.0,1.0,1.0,6.5,0.0
+mesh,no_outlier_penalty,6,1.0,1.0,1.0,1.0,9.8333,0.0
+mesh,switch_only_pattern,6,0.1667,1.0,1.0,2.1667,11.5,0.0
+mesh,frequency_rank,6,0.6667,1.0,1.0,1.5,11.5,0.0
+sanren,mars_full,6,1.0,1.0,1.0,1.0,11.0,0.0
+sanren,static_threshold,6,1.0,1.0,1.0,1.0,7.0,0.0
+sanren,no_outlier_penalty,6,1.0,1.0,1.0,1.0,10.5,0.0
+sanren,switch_only_pattern,6,0.1667,1.0,1.0,1.8333,11.0,0.0
+sanren,frequency_rank,6,1.0,1.0,1.0,1.0,11.0,0.0

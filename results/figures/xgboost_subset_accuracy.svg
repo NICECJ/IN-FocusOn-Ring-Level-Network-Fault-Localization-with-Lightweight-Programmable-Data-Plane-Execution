@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-label="XGBoost Subset Runs: Localization Accuracy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="42" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">XGBoost Subset Runs: Localization Accuracy</text>
+<text x="36" y="68" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Source: results/themis_xgboost_paper_subset_summary.csv; higher is better.</text>
+<rect x="82.0" y="80.0" width="13" height="13" rx="2" fill="#2563eb"/>
+<text x="101.0" y="90.0" font-family="Arial, sans-serif" font-size="12" fill="#111827">MARS Top-3</text>
+<rect x="193.0" y="80.0" width="13" height="13" rx="2" fill="#d97706"/>
+<text x="212.0" y="90.0" font-family="Arial, sans-serif" font-size="12" fill="#111827">Themis Top-3</text>
+<rect x="318.4" y="80.0" width="13" height="13" rx="2" fill="#0f766e"/>
+<text x="337.4" y="90.0" font-family="Arial, sans-serif" font-size="12" fill="#111827">Themis Top-1</text>
+<line x1="82" y1="442.0" x2="1084" y2="442.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="446.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.00</text>
+<line x1="82" y1="357.0" x2="1084" y2="357.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="361.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.25</text>
+<line x1="82" y1="272.0" x2="1084" y2="272.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="276.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.50</text>
+<line x1="82" y1="187.0" x2="1084" y2="187.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="191.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.75</text>
+<line x1="82" y1="102.0" x2="1084" y2="102.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="106.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">1.00</text>
+<line x1="82" y1="442.0" x2="1084" y2="442.0" stroke="#334155" stroke-width="1.4"/>
+<line x1="82" y1="102" x2="82" y2="442" stroke="#334155" stroke-width="1.4"/>
+<line x1="249.0" y1="102.0" x2="249.0" y2="442.0" stroke="#eef2f7" stroke-width="1"/>
+<rect x="198.0" y="102.0" width="31.0" height="340.0" rx="3" fill="#2563eb"/>
+<text x="213.5" y="114.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">1.00</text>
+<rect x="232.0" y="295.8" width="31.0" height="146.2" rx="3" fill="#d97706"/>
+<text x="247.5" y="288.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.43</text>
+<rect x="266.0" y="397.8" width="31.0" height="44.2" rx="3" fill="#0f766e"/>
+<text x="281.5" y="390.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.13</text>
+<text x="249.0" y="467.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">Sanren</text>
+<line x1="583.0" y1="102.0" x2="583.0" y2="442.0" stroke="#eef2f7" stroke-width="1"/>
+<rect x="532.0" y="226.7" width="31.0" height="215.3" rx="3" fill="#2563eb"/>
+<text x="547.5" y="219.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.63</text>
+<rect x="566.0" y="413.7" width="31.0" height="28.3" rx="3" fill="#d97706"/>
+<text x="581.5" y="406.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.08</text>
+<rect x="600.0" y="419.3" width="31.0" height="22.7" rx="3" fill="#0f766e"/>
+<text x="615.5" y="412.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.07</text>
+<text x="583.0" y="467.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">Amres</text>
+<line x1="917.0" y1="102.0" x2="917.0" y2="442.0" stroke="#eef2f7" stroke-width="1"/>
+<rect x="866.0" y="122.4" width="31.0" height="319.6" rx="3" fill="#2563eb"/>
+<text x="881.5" y="115.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.94</text>
+<rect x="900.0" y="421.6" width="31.0" height="20.4" rx="3" fill="#d97706"/>
+<text x="915.5" y="414.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.06</text>
+<rect x="934.0" y="421.6" width="31.0" height="20.4" rx="3" fill="#0f766e"/>
+<text x="949.5" y="414.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">0.06</text>
+<text x="917.0" y="467.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">Carnet</text>
+</svg>

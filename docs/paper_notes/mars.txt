@@ -1,0 +1,145 @@
+                                                                                                                                                                      MARS: Fault Localization in Programmable
+                                                                                                                                                                      Networking Systems with Low-cost In-Band
+                                                                                                                                                                                 Network Telemetry
+                                                                                                                                                                                        Benran Wang, Hongyang Chen, Pengfei Chen, Zilong He, Guangba Yu
+                                                                                                                                                                                School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou, China
+                                                                                                                                                                               Email: {wangbr5, chenhy95, hezlong, yugb5}@mail2.sysu.edu.cn, chenpf7@mail.sysu.edu.cn
+
+
+
+
+2023 IEEE/ACM 31st International Symposium on Quality of Service (IWQoS) | 979-8-3503-9973-8/23/$31.00 ©2023 IEEE | DOI: 10.1109/IWQOS57198.2023.10188760
+                                                                                                                                                               Abstract—This paper presents MARS, a lightweight system
+                                                                                                                                                            for anomaly detection with dynamic threshold and automatic
+                                                                                                                                                            root cause localization in programmable networking systems.
+                                                                                                                                                            MARS collects aggregated packet-level telemetry on demand and
+                                                                                                                                                            generates a ranked list of fine-grained fault culprits at port-level,
+                                                                                                                                                            switch-level, and flow-level.
+                                                                                                                                                               Index Terms—P4, In-Band Network Telemetry, SDN
+                                                                                                                                                                                  I. I NTRODUCTION
+                                                                                                                                                               More IT enterprises deploy latency-critical applications in
+                                                                                                                                                            datacenters for low latency and high throughput. SDN (Soft-
+                                                                                                                                                            ware Defined Network) and programmable switch technology
+                                                                                                                                                            enable better network management but increase network com-                                            Fig. 1: Overview of MARS.
+                                                                                                                                                            plexity. Network failures are common, and it’s important to                      consumption. MARS dynamically updates thresholds for de-
+                                                                                                                                                            diagnose them quickly as even minor issues can impact upper-                     tecting network delay and utilizes path information to identify
+                                                                                                                                                            layer apps [1]. Manual diagnosis is time-consuming and error-                    suspicious positions within the network. With SBFL scores
+                                                                                                                                                            prone.This paper focuses on the problem of automatically lo-                     and telemetry data, it accurately determines root causes and
+                                                                                                                                                            calizing the root cause of network faults in a complex network                   expedites problem resolution for operators.
+                                                                                                                                                            with a low monitoring overhead. Although programmable                               In summary, we make the following contributions. 1) On-
+                                                                                                                                                            switches have inspired extensive researches on this problem,                     demand Monitoring. We propose a novel path-aware method
+                                                                                                                                                            the effectiveness of these work remains inadequate due to the                    to monitor network traffic and report data on demand. This
+                                                                                                                                                            following limitations. 1) Monitoring datacenter networks can                     method is independent of the length of the path and does
+                                                                                                                                                            degrade performance due to high overhead. Existing methods                       not raise extra costs as the network becomes larger. 2) Self-
+                                                                                                                                                            use packet mirroring [2] or probe packets [3], which generate                    adaptive Anomaly Detection. We propose self-adaptive in-
+                                                                                                                                                            additional traffic and further impact performance. 2) Current                    network anomaly detection. This enables the data plane to
+                                                                                                                                                            anomaly detection methods are inefficient, and trigger-based                     accurately detect anomalies in a versatile network by using
+                                                                                                                                                            methods have been proposed to conserve network bandwidth                         the threshold updated by a reservoir model, which is trained
+                                                                                                                                                            and reduce overhead. However, setting static thresholds for                      in the control plane. 3) Automatic Root Cause Analysis.
+                                                                                                                                                            each flow is time-consuming and requires expert knowledge,                       We combine Frequent Sequence Mining and Spectrum-Based
+                                                                                                                                                            hindering adoption in large-scale datacenter networks [4], [5].                  Fault Localization to precisely locate the faulty switch. The
+                                                                                                                                                            3) Existing network failure diagnosis methods struggle to                        root cause can be automatically localized at different levels in
+                                                                                                                                                            automatically cover multiple causes of network faults due to                     a rank list. 4) In the consideration of multiple fault scenarios,
+                                                                                                                                                            the difficulty in finding clues from massive network flows.                      we prove the effectiveness and low overhead of MARS.
+                                                                                                                                                            Query-based debugging requires significant expert experience                                   II. D ESIGN AND I MPLEMENTATION
+                                                                                                                                                            and is time-consuming [6].
+                                                                                                                                                                                                                                                The overview is shown in Fig. 1. As network behavior
+                                                                                                                                                               P4 [7] is a high-level programming language and provides                      would not shift dramatically in a short time under normal
+                                                                                                                                                            an abstract representation of packet processing pipelines. In-                   circumstances [9], MARS applies a sample strategy to collect
+                                                                                                                                                            band Network Telemetry (INT) [8] is a technique for collecting                   network data without causing large bandwidth overhead.
+                                                                                                                                                            up-to-date network data within the data plane. We propose
+                                                                                                                                                                                                                                             A. Monitoring
+                                                                                                                                                            MARS, a P4-based system that integrates low-cost telemetry
+                                                                                                                                                            and accurate fault localization. It collects telemetry metadata                     Source Switch is the switch that packets first enter. 1) The
+                                                                                                                                                            carried by packets and sends it to the control plane only                        source switch counts the packet number of each flow per
+                                                                                                                                                            when anomalies are detected, reducing network bandwidth                          epoch and records in switch register. 2) For all packets, the
+                                                                                                                                                                                                                                             source switch inserts a field to record the PathID. PathID
+                                                                                                                                                                                                                                             is a fixed-size filed that represent the switches sequence that
+                                                                                                                                                            979-8-3503-9973-8/23/$31.00 ©2023 IEEE                                           the packet traverse. Besides, the source switch periodically
+
+
+
+
+                                                                                                                                                                       Authorized licensed use limited to: Fuzhou University. Downloaded on April 02,2026 at 16:24:37 UTC from IEEE Xplore. Restrictions apply.
+insert INT telemetry header into packets (telemetry packets).                           1.0
+Packets without telemetry data is called naı̈ve packets. Sink
+                                                                                        0.8                                             150
+
+
+                                                                                                                       Bandwidth (KB)
+Switches is the switch that the packet last traverse. 1) The
+                                                                                                                                              telemetry
+sink switch records the packet count and packet size according                          0.6
+                                                                               Recall         100 ms                                          diagnosis
+to PathID/FlowID (hssource , ssink i) in register. 2) For telemetry                           500 ms
+                                                                                                                                        100
+                                                                                        0.4   1000 ms
+packets, the sink switch extracts the telemetry data to the                                   5000 ms                                   50
+register and remove the INT header, ensuring transparent                                0.2   Reservoir
+                                                                                              Reservoir without
+monitoring. All Switches 1) update PathID for all packets by                            0.0                                              0MARS SM IS SN
+{PathID, switchID, ingress port, egress port, control}. Here                               0.25 0.50 0.75 1.00
+                                                                                                Precision
+the control field is set to 0 by default unless the hashed value
+                                                                                    Fig. 2: Extra bandwidth.                 Fig. 3: Extra bandwidth.
+has conflicts with another flow. The control plane calculates
+each PathID with the same hash algorithm in advance, and                        the topology information. Each culprit will earn a score that is
+saves the map from a PathID to the corresponding switch se-                     the pattern score multiplied by the corresponding proportion
+quence. 2) Specifically for telemetry packets, switches update                  of the path. While different frequent patterns may attribute to
+the telemetry data, such as the total queue depth in telemetry                  the same culprit, MARS merges the same cause at last.
+headers. 3) Anomaly detection is deployed at every switch, so                                           III. E VALUATION
+that MARS can respond to anomalies in a more timely manner.                        We evaluated MARS using both a real-world Tofino testbed
+Notification number is limited in a time window.                                and a simulated Mininet environment with BMv2 [12], under
+B. Anomaly Detection                                                            a fat-tree topology. We inject common anomalies at flow-level,
+   MARS periodically gathers data from switch register and                      switch-level, and port-level, including micro-burst, ECMP
+feeds the data in a flexible reservoir to update dynamic thresh-                Imbalance, process rate decrease, switch delay and drop. As
+olds. The threshold θ is calculated by the function of median m                 shown in Fig. 2, the dynamic threshold of MARS performs
+and standard deviation σ, like θ = m + 3σ. Absorbing outliers                   better than static threshold in anomaly detection. In root cause
+into reservoir would impact the threshold. To prevent this                      analysis, the overall recall of Top-1 and Top-5 result is 0.83
+situation, MARS introduces a penalty factor α to decrease the                   and 0.99. Fig. 3 depicts the comparison of the bandwidth
+probability of absorbing outliers. The number of consecutively                  overhead, indicating that MARS is more cost-effective than
+detecting as outliers is set to co . The penalty factor is defined              other methods [4]–[6]. In a nutshell, even with a low overhead
+as a non-linear function, like α = exp(−co ). Therefore, as                     in network bandwidth, MARS can achieve accurate anomaly
+more continuous outliers are detected, the possibility that                     detection and root cause localization for diverse network faults.
+incoming data gets into the reservoir decreases severely.                                             ACKNOWLEDGMENTS
+C. Root Cause Analysis                                                             The research is supported by the National Key Research and
+   1) Frequent Sequence Mining (FSM). With the method of                        Development Program of China (2019YFB1804002).
+depth-first search or pattern-growth, FSM prunes sequences                                                R EFERENCES
+                                                                                 [1] D. Firestone et al., “Azure Accelerated Networking: SmartNICs in the
+that are not frequent as early as possible to speed up the                           Public Cloud,” 2018.
+algorithm and return frequent sequence patterns. FSM algo-                       [2] N. Handigol et al., “I Know What Your Packet Did Last Hop: Using
+rithms process a list of sequences and output frequent sequence                      Packet Histories to Troubleshoot Networks,” in Proceedings of NSDI,
+                                                                                     2014, pp. 71–85.
+patterns with support. The support of sequence sa is defined                     [3] K. Agarwal et al., “SDN traceroute: Tracing SDN forwarding without
+as the number of sequences that contain sa . In MARS, the                            changing network behavior,” in Proceedings of the Third Workshop on
+frequent sequence pattern is switch or link (two switches).                          Hot Topics in Software Defined Networking, ser. HotSDN ’14. New
+                                                                                     York, USA: ACM, Aug. 2014, pp. 145–150.
+   2) Spectrum-based Fault Localization (SBFL). MARS                             [4] W. Wang et al., “Closed-loop Network Performance Monitoring and
+combines SBFL [10] with relative risk [11], ranking                                  Diagnosis with SpiderMon,” 2022, pp. 267–285.
+each culprit sequences pattern by Score(pattern) =                               [5] J. Marques, K. Levchenko, and L. Gaspary, “IntSight: Diagnosing SLO
+                                                                                     violations with in-band network telemetry,” in Proceedings of CoNEXT.
+[Npf /(Npf + Nps )]/[Nnf /(Nnf + Nns )], where Npf is the                            ACM, 2020, pp. 421–434.
+number of packets in abnormal set (failing test) whose path                      [6] P. G. Kannan et al., “Debugging Transient Faults in Data Centers using
+contains the specific pattern, Nps is the number of packets in                       Synchronized Network-wide Packet Histories,” in Proceedings of NSDI,
+                                                                                     2021, pp. 253–268.
+normal set (successful test) whose path contains the specific                    [7] P. Bosshart et al., “P4: Programming protocol-independent packet pro-
+pattern, Nnf and Nns is the number of packets whose path                             cessors,” in ACM SIGCOMM Computer Communication Review, vol. 44,
+does not contain the specific pattern in failing/successful test.                    2014, pp. 87–95.
+                                                                                 [8] P4, “In-band Network Telemetry (INT) Dataplane Specification,” 2020.
+   3) Culprit localization. The root cause of why a node/link                        [Online]. Available: https://p4.org/p4-spec/docs/INT v2 1.pdf
+behaves abnormally can vary. To give more comprehensive                          [9] S. Tang et al., “Sel-INT: A Runtime-Programmable Selective In-Band
+help to network operators, MARS relies on signature matching                         Network Telemetry System,” IEEE Transactions on Network and Service
+                                                                                     Management, vol. 17, no. 2, pp. 708–721, Jun. 2020.
+to assign a cause for each culprit pattern with telemetry data.                 [10] A. Arrieta et al., “Spectrum-based fault localization in software product
+By querying the paths that passed through the frequent patterns                      lines,” Information and Software Technology, vol. 100, pp. 18–31, 2018.
+in the diagnosis data, MARS assigns causes for culprits                         [11] J. A. Morris and M. J. Gardner, “Statistics in Medicine: Calculating
+                                                                                     confidence intervals for relative risks (odds ratios) and standardised
+according to packet counts and packet size at edge switches (to                      ratios and rates,” British Medical Journal (Clinical research ed.), vol.
+calculate throughput), total queue depth in the whole path, and                      296, no. 6632, pp. 1313–1316, 1988.
+                                                                                [12] “Bmv2,” http://bmv2.org/, 2022, accessed: 2022-09-13.
+
+
+
+
+          Authorized licensed use limited to: Fuzhou University. Downloaded on April 02,2026 at 16:24:37 UTC from IEEE Xplore. Restrictions apply.
+

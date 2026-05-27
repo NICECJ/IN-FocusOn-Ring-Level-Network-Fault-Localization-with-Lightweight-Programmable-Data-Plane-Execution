@@ -1,0 +1,222 @@
+[
+  {
+    "bytes": 4338,
+    "category": "dns",
+    "description": "Classic DNS lookup trace.",
+    "file": "dns.cap",
+    "path": "pcaps/dns.cap",
+    "sha256": "041eeb6f98bb398f1ee8b09651b5b5a84f6a62639f95bf226f9e7b77355d9f28",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/dns.cap"
+  },
+  {
+    "bytes": 1588,
+    "category": "dns/icmp",
+    "description": "DNS and ICMP traffic in gzipped pcapng.",
+    "file": "dns-icmp.pcapng.gz",
+    "path": "pcaps/dns-icmp.pcapng.gz",
+    "sha256": "c266c5eca471de11bc85600f4cf75d02c54f2879f8164d15b4bbb8986a72005d",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/dns-icmp.pcapng.gz"
+  },
+  {
+    "bytes": 1400,
+    "category": "dhcp",
+    "description": "DHCP address assignment traffic.",
+    "file": "dhcp.pcap",
+    "path": "pcaps/dhcp.pcap",
+    "sha256": "2471b5420bdac826eecf8f61a2bbb4a3eb20dbfab7c02ff2be502f349f368214",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/dhcp.pcap"
+  },
+  {
+    "bytes": 2530,
+    "category": "dhcp/dns",
+    "description": "DHCP followed by dynamic DNS.",
+    "file": "dhcp-and-dyndns.pcap.gz",
+    "path": "pcaps/dhcp-and-dyndns.pcap.gz",
+    "sha256": "9ecf8ca50299a7bceaf7cf016ff0efc8a6c03634d40869318a82f32696605f30",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/dhcp-and-dyndns.pcap.gz"
+  },
+  {
+    "bytes": 1627,
+    "category": "dhcpv6",
+    "description": "DHCPv6 sample traffic.",
+    "file": "DHCPv6.pcap",
+    "path": "pcaps/DHCPv6.pcap",
+    "sha256": "4ae07cbcfdd3fb616c1c051945e931576778057762576510c54ebea52c636c25",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/DHCPv6.pcap"
+  },
+  {
+    "bytes": 25803,
+    "category": "http",
+    "description": "Plain HTTP request/response traffic.",
+    "file": "http.cap",
+    "path": "pcaps/http.cap",
+    "sha256": "25a72bdf10339f2c29916920c8b9501d294923108de8f29b19aba7cc001ab60d",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/27707187aeb30df68e70c8fb9d614981/http.cap"
+  },
+  {
+    "bytes": 1707,
+    "category": "http",
+    "description": "HTTP gzip transfer sample.",
+    "file": "http_gzip.cap",
+    "path": "pcaps/http_gzip.cap",
+    "sha256": "79e0ae3b23c0de4289b4cb73901091ac0b744dc417532a84dcd3fb882eaec12e",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/http_gzip.cap"
+  },
+  {
+    "bytes": 5180,
+    "category": "http2/tls",
+    "description": "HTTP/2 over TLS sample.",
+    "file": "http2-16-ssl.pcapng",
+    "path": "pcaps/http2-16-ssl.pcapng",
+    "sha256": "3a53d7b87e80bc3a00e9851274f7661a5c51fceffd046cdeda2642d28797e084",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/http2-16-ssl.pcapng"
+  },
+  {
+    "bytes": 118965,
+    "category": "tcp",
+    "description": "TCP ECN behavior sample.",
+    "file": "tcp-ecn-sample.pcap",
+    "path": "pcaps/tcp-ecn-sample.pcap",
+    "sha256": "e6edf98f9e2e8a9711fb41a4e16840ef3942b40c7d2694ca373b7f285c783648",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/tcp-ecn-sample.pcap"
+  },
+  {
+    "bytes": 12800,
+    "category": "tcp",
+    "description": "Anonymized TCP sample.",
+    "file": "200722_tcp_anon.pcapng",
+    "path": "pcaps/200722_tcp_anon.pcapng",
+    "sha256": "5295b16ea117fa8bb1a65418fca81e709bea58d3a830bc3bb5c4a2ed0466ea9c",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/200722_tcp_anon.pcapng"
+  },
+  {
+    "bytes": 11940,
+    "category": "udp/throughput",
+    "description": "iperf3 UDP traffic, useful for throughput replay profiles.",
+    "file": "iperf3-udp.pcapng.gz",
+    "path": "pcaps/iperf3-udp.pcapng.gz",
+    "sha256": "7e0288994afcd463a9c1344e6b4756e7b93f07e3109dc7690d1893ac93ac7c96",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/iperf3-udp.pcapng.gz"
+  },
+  {
+    "bytes": 2579084,
+    "category": "mptcp/throughput",
+    "description": "iperf traffic over MPTCP.",
+    "file": "iperf-mptcp-0-0.pcap",
+    "path": "pcaps/iperf-mptcp-0-0.pcap",
+    "sha256": "fb044458eab5963c1ac402c7f17f3610e230a40f6ea2e5a01bcb042ad9c8803a",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/iperf-mptcp-0-0.pcap"
+  },
+  {
+    "bytes": 2990,
+    "category": "ipv4/fragmentation",
+    "description": "IPv4 fragmentation around MTU behavior.",
+    "file": "ipv4frags.pcap",
+    "path": "pcaps/ipv4frags.pcap",
+    "sha256": "d0b1965aa0c7f9792ee1922f18b1c4e67a45f014fbd324c18dda0dd280605ec4",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/ipv4frags.pcap"
+  },
+  {
+    "bytes": 766,
+    "category": "routing/bgp",
+    "description": "BGP control-plane messages.",
+    "file": "bgp.pcap.gz",
+    "path": "pcaps/bgp.pcap.gz",
+    "sha256": "20a297face4bbab26f8fc352c4ff66cd3289583843c62b3747fe3b8202f0c37d",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/bgp.pcap.gz"
+  },
+  {
+    "bytes": 3922,
+    "category": "routing/ospf",
+    "description": "OSPF control-plane messages.",
+    "file": "ospf.cap",
+    "path": "pcaps/ospf.cap",
+    "sha256": "78732ac9c50fbf38b0092f539de7df56f1eb397e2cc38696954d4d64b4fefe38",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/ospf.cap"
+  },
+  {
+    "bytes": 23846,
+    "category": "l2/vlan",
+    "description": "VLAN-tagged Ethernet frames.",
+    "file": "vlan.cap.gz",
+    "path": "pcaps/vlan.cap.gz",
+    "sha256": "b25bd26944c1747ef962e2e8f29fc681a22a78ee429514671cf19068fe560d3d",
+    "status": "existing",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/vlan.cap.gz"
+  },
+  {
+    "bytes": 5644,
+    "category": "mpls",
+    "description": "Basic MPLS-encapsulated IP traffic.",
+    "file": "mpls-basic.cap",
+    "path": "pcaps/mpls-basic.cap",
+    "sha256": "210a347e4cc21d9c9097856d89dc3e3583b4c3114f6f89792e671b09d848b1c1",
+    "status": "downloaded",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/mpls-basic.cap"
+  },
+  {
+    "bytes": 8831,
+    "category": "sdn/openflow",
+    "description": "OpenFlow 1.3 control messages.",
+    "file": "openflow_v1.3_messages.pcapng.gz",
+    "path": "pcaps/openflow_v1.3_messages.pcapng.gz",
+    "sha256": "cbc4a615bd70f8994fd3a60908c65fe72cf71a92780d01cc8d8755b5397fb297",
+    "status": "downloaded",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/openflow_v1.3_messages.pcapng.gz"
+  },
+  {
+    "bytes": 198831,
+    "category": "voip/sip-rtp",
+    "description": "SIP call with RTP G.711 media.",
+    "file": "sip-rtp-g711.pcap",
+    "path": "pcaps/sip-rtp-g711.pcap",
+    "sha256": "6be243f86c57646b8b506d7cc0f2b4e37740c5a7db3f22944078c402db37d8f7",
+    "status": "downloaded",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/sip-rtp-g711.pcap"
+  },
+  {
+    "bytes": 3851,
+    "category": "ntp",
+    "description": "NTP synchronization traffic.",
+    "file": "NTP_sync.pcap",
+    "path": "pcaps/NTP_sync.pcap",
+    "sha256": "227c60c42b80e646e7f425b46f5fb1cb3d48ba5be6924c3d55fab67adf258684",
+    "status": "downloaded",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/NTP_sync.pcap"
+  },
+  {
+    "bytes": 142032,
+    "category": "smb",
+    "description": "SMB traffic captured on Windows 10.",
+    "file": "smb-on-windows-10.pcapng",
+    "path": "pcaps/smb-on-windows-10.pcapng",
+    "sha256": "b9fc2686ca634fed3d52b423625b719bc3be709aab1745557a10d41b450c7fe7",
+    "status": "downloaded",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/smb-on-windows-10.pcapng"
+  },
+  {
+    "bytes": 3659,
+    "category": "nfs",
+    "description": "NFSv3 sample traffic.",
+    "file": "nfsv3.pcap.gz",
+    "path": "pcaps/nfsv3.pcap.gz",
+    "sha256": "5f4a6ad8c2f226c8cbbc2e902442eb5dcac0e2df38fdf26602a4b499df5f97d5",
+    "status": "downloaded",
+    "url": "https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/nfsv3.pcap.gz"
+  }
+]

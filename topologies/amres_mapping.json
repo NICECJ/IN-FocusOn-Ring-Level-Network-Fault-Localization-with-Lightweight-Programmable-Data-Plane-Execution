@@ -1,0 +1,146 @@
+{
+  "s1": {
+    "internal": true,
+    "label": "Bor",
+    "topology_zoo_id": 0,
+    "type": "Small Node"
+  },
+  "s10": {
+    "internal": true,
+    "label": "Novi Sad",
+    "topology_zoo_id": 9,
+    "type": "Medium Node"
+  },
+  "s11": {
+    "internal": false,
+    "label": "Bosnia and Herzegovina",
+    "topology_zoo_id": 10,
+    "type": null
+  },
+  "s12": {
+    "internal": false,
+    "label": "HUNGARNET",
+    "topology_zoo_id": 11,
+    "type": null
+  },
+  "s13": {
+    "internal": true,
+    "label": "Beograd",
+    "topology_zoo_id": 12,
+    "type": "Large Node"
+  },
+  "s14": {
+    "internal": true,
+    "label": "Pancevo",
+    "topology_zoo_id": 13,
+    "type": "Small Node"
+  },
+  "s15": {
+    "internal": true,
+    "label": "Kraljevo",
+    "topology_zoo_id": 15,
+    "type": "Small Node"
+  },
+  "s16": {
+    "internal": true,
+    "label": "Raska",
+    "topology_zoo_id": 16,
+    "type": "Small Node"
+  },
+  "s17": {
+    "internal": true,
+    "label": "Subotica",
+    "topology_zoo_id": 17,
+    "type": "Small Node"
+  },
+  "s18": {
+    "internal": true,
+    "label": "Sombor",
+    "topology_zoo_id": 18,
+    "type": "Small Node"
+  },
+  "s19": {
+    "internal": true,
+    "label": "Zrenjanin",
+    "topology_zoo_id": 19,
+    "type": "Small Node"
+  },
+  "s2": {
+    "internal": true,
+    "label": "Kosovska Mitrovica",
+    "topology_zoo_id": 1,
+    "type": "Small Node"
+  },
+  "s20": {
+    "internal": true,
+    "label": "Sabac",
+    "topology_zoo_id": 20,
+    "type": "Small Node"
+  },
+  "s21": {
+    "internal": true,
+    "label": "Valjevo",
+    "topology_zoo_id": 21,
+    "type": "Small Node"
+  },
+  "s22": {
+    "internal": true,
+    "label": "Uzice",
+    "topology_zoo_id": 22,
+    "type": "Small Node"
+  },
+  "s23": {
+    "internal": true,
+    "label": "Cacak",
+    "topology_zoo_id": 23,
+    "type": "Small Node"
+  },
+  "s24": {
+    "internal": true,
+    "label": "Velika Plana",
+    "topology_zoo_id": 24,
+    "type": "Small Node"
+  },
+  "s3": {
+    "internal": true,
+    "label": "Novi Pazar",
+    "topology_zoo_id": 2,
+    "type": "Small Node"
+  },
+  "s4": {
+    "internal": true,
+    "label": "Krustevac",
+    "topology_zoo_id": 3,
+    "type": "Small Node"
+  },
+  "s5": {
+    "internal": true,
+    "label": "Vranje",
+    "topology_zoo_id": 4,
+    "type": "Small Node"
+  },
+  "s6": {
+    "internal": true,
+    "label": "Nis",
+    "topology_zoo_id": 5,
+    "type": "Medium Node"
+  },
+  "s7": {
+    "internal": true,
+    "label": "Pirot",
+    "topology_zoo_id": 6,
+    "type": "Small Node"
+  },
+  "s8": {
+    "internal": true,
+    "label": "Leskovac",
+    "topology_zoo_id": 7,
+    "type": "Small Node"
+  },
+  "s9": {
+    "internal": true,
+    "label": "Kragujevac",
+    "topology_zoo_id": 8,
+    "type": "Medium Node"
+  }
+}

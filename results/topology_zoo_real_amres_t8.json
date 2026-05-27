@@ -1,0 +1,2356 @@
+{
+  "experiment": "Themis Topology Zoo real BMv2/Mininet",
+  "results": [
+    {
+      "host_attach": {
+        "h1": "s1",
+        "h2": "s14",
+        "h3": "s23",
+        "h4": "s7"
+      },
+      "links": 23,
+      "monitors": [
+        "s13",
+        "s6",
+        "s15",
+        "s10",
+        "s22"
+      ],
+      "scenarios": [
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 78.45
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 79.272
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 77.796
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.974
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 6.914
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 6.89
+            }
+          ],
+          "kind": "delay",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 0.0,
+            "impacted_rtt_delta_ms": 71.24666666666667,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": 0.0
+          },
+          "mars": {
+            "abnormal_paths": [
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ]
+            ],
+            "causes": [
+              [
+                "delay/process-rate",
+                5000000000.0,
+                [
+                  "s15",
+                  "s9"
+                ]
+              ]
+            ],
+            "localization_time_ms": 0.17881393432617188,
+            "ranked_links": [
+              [
+                "s15",
+                "s9"
+              ],
+              [
+                "s13",
+                "s24"
+              ],
+              [
+                "s15",
+                "s4"
+              ],
+              [
+                "s4",
+                "s6"
+              ],
+              [
+                "s24",
+                "s9"
+              ]
+            ],
+            "truth_rank": 1
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 883608,
+              "gap_max_us": 16322410,
+              "packets": 613,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 883608,
+              "gap_max_us": 16108387,
+              "packets": 613,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 883608,
+              "gap_max_us": 16108237,
+              "packets": 613,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "000_delay_s15_s9",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": 79.272,
+                "confirmed": true,
+                "link": [
+                  "s15",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 79.272,
+                "confirmed": true,
+                "link": [
+                  "s24",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 79.272,
+                "confirmed": true,
+                "link": [
+                  "s13",
+                  "s24"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              }
+            ],
+            "confirmed": [
+              "s15",
+              "s9"
+            ],
+            "localization_time_ms": 206.0689926147461,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s15",
+                  "s9"
+                ]
+              },
+              {
+                "confidence": 0.745520135249286,
+                "link": [
+                  "s24",
+                  "s9"
+                ]
+              },
+              {
+                "confidence": 0.6375990977550084,
+                "link": [
+                  "s13",
+                  "s24"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 0,
+          "trial_runtime_s": 17.161625146865845,
+          "truth": [
+            "s15",
+            "s9"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 20.251
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 23.027
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 12.758
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.826
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 7.971
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 4.256
+            }
+          ],
+          "kind": "drop",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 0.0,
+            "impacted_rtt_delta_ms": 11.994333333333335,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": 0.0
+          },
+          "mars": {
+            "abnormal_paths": [],
+            "causes": [],
+            "localization_time_ms": 0.024557113647460938,
+            "ranked_links": [],
+            "truth_rank": 1
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 861774,
+              "gap_max_us": 17754914,
+              "packets": 589,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 861774,
+              "gap_max_us": 17755175,
+              "packets": 589,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 861774,
+              "gap_max_us": 17751434,
+              "packets": 589,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "001_drop_s24_s9",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": 23.027,
+                "confirmed": false,
+                "link": [
+                  "s24",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 23.027,
+                "confirmed": false,
+                "link": [
+                  "s13",
+                  "s24"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 23.027,
+                "confirmed": false,
+                "link": [
+                  "s15",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              }
+            ],
+            "confirmed": null,
+            "localization_time_ms": 184.4196319580078,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s24",
+                  "s9"
+                ]
+              },
+              {
+                "confidence": 0.7463117137194915,
+                "link": [
+                  "s13",
+                  "s24"
+                ]
+              },
+              {
+                "confidence": 0.7463117137194915,
+                "link": [
+                  "s15",
+                  "s9"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 1,
+          "trial_runtime_s": 17.461898803710938,
+          "truth": [
+            "s24",
+            "s9"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 5.518
+            },
+            {
+              "loss_pct": 1.4,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 58.124
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 3.104
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.758
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 8.199
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 6.698
+            }
+          ],
+          "kind": "queue",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 1.4,
+            "impacted_rtt_delta_ms": 49.925000000000004,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": -2.9170000000000003
+          },
+          "mars": {
+            "abnormal_paths": [
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ]
+            ],
+            "causes": [
+              [
+                "delay/process-rate",
+                5000000000.0,
+                [
+                  "h1",
+                  "s1"
+                ]
+              ]
+            ],
+            "localization_time_ms": 0.09202957153320312,
+            "ranked_links": [
+              [
+                "s1",
+                "s6"
+              ],
+              [
+                "s13",
+                "s21"
+              ],
+              [
+                "s15",
+                "s9"
+              ],
+              [
+                "s21",
+                "s22"
+              ],
+              [
+                "s22",
+                "s23"
+              ]
+            ],
+            "truth_rank": 5
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 836070,
+              "gap_max_us": 16592678,
+              "packets": 572,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 836070,
+              "gap_max_us": 16594093,
+              "packets": 572,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 836070,
+              "gap_max_us": 16595080,
+              "packets": 572,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "002_queue_s22_s23",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": 58.124,
+                "confirmed": true,
+                "link": [
+                  "s22",
+                  "s23"
+                ],
+                "loss_pct": 1.4,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 58.124,
+                "confirmed": true,
+                "link": [
+                  "s21",
+                  "s22"
+                ],
+                "loss_pct": 1.4,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 58.124,
+                "confirmed": true,
+                "link": [
+                  "s13",
+                  "s21"
+                ],
+                "loss_pct": 1.4,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              }
+            ],
+            "confirmed": [
+              "s22",
+              "s23"
+            ],
+            "localization_time_ms": 183.23349952697754,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s22",
+                  "s23"
+                ]
+              },
+              {
+                "confidence": 0.6707926028742197,
+                "link": [
+                  "s21",
+                  "s22"
+                ]
+              },
+              {
+                "confidence": 0.5825803676782294,
+                "link": [
+                  "s13",
+                  "s21"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 2,
+          "trial_runtime_s": 16.601068019866943,
+          "truth": [
+            "s22",
+            "s23"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": null
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": null
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": null
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 4.692
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 6.692
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 6.557
+            }
+          ],
+          "kind": "cut",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 0.0,
+            "impacted_rtt_delta_ms": 1000.0,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": 0.0
+          },
+          "mars": {
+            "abnormal_paths": [
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ]
+            ],
+            "causes": [
+              [
+                "delay/process-rate",
+                5000000000.0,
+                [
+                  "s15",
+                  "s9"
+                ]
+              ]
+            ],
+            "localization_time_ms": 0.32401084899902344,
+            "ranked_links": [
+              [
+                "s15",
+                "s9"
+              ],
+              [
+                "s13",
+                "s24"
+              ],
+              [
+                "s15",
+                "s4"
+              ],
+              [
+                "s4",
+                "s6"
+              ],
+              [
+                "s24",
+                "s9"
+              ]
+            ],
+            "truth_rank": 4
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 424542,
+              "gap_max_us": 3007713,
+              "packets": 289,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 424542,
+              "gap_max_us": 3007979,
+              "packets": 289,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 1754178,
+              "gap_max_us": 25360199,
+              "packets": 1174,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "003_cut_s4_s6",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": null,
+                "confirmed": true,
+                "link": [
+                  "s4",
+                  "s6"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              },
+              {
+                "avg_ms": null,
+                "confirmed": true,
+                "link": [
+                  "s15",
+                  "s4"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              },
+              {
+                "avg_ms": null,
+                "confirmed": true,
+                "link": [
+                  "s15",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              }
+            ],
+            "confirmed": [
+              "s4",
+              "s6"
+            ],
+            "localization_time_ms": 501.12271308898926,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s4",
+                  "s6"
+                ]
+              },
+              {
+                "confidence": 0.7250069589583805,
+                "link": [
+                  "s15",
+                  "s4"
+                ]
+              },
+              {
+                "confidence": 0.4561105556051809,
+                "link": [
+                  "s15",
+                  "s9"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 3,
+          "trial_runtime_s": 27.59282898902893,
+          "truth": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 80.024
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 79.16
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 1.396
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 2.584
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 8.425
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 3.578
+            }
+          ],
+          "kind": "delay",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 0.0,
+            "impacted_rtt_delta_ms": 74.0875,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": -2.182
+          },
+          "mars": {
+            "abnormal_paths": [
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ]
+            ],
+            "causes": [
+              [
+                "delay/process-rate",
+                5000000000.0,
+                [
+                  "h1",
+                  "s1"
+                ]
+              ]
+            ],
+            "localization_time_ms": 0.22077560424804688,
+            "ranked_links": [
+              [
+                "s1",
+                "s6"
+              ],
+              [
+                "s15",
+                "s9"
+              ],
+              [
+                "s13",
+                "s24"
+              ],
+              [
+                "s15",
+                "s4"
+              ],
+              [
+                "s4",
+                "s6"
+              ]
+            ],
+            "truth_rank": 1
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 873546,
+              "gap_max_us": 82901377,
+              "packets": 602,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 873546,
+              "gap_max_us": 82902250,
+              "packets": 602,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 873546,
+              "gap_max_us": 82902285,
+              "packets": 602,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "004_delay_s1_s6",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": 80.024,
+                "confirmed": true,
+                "link": [
+                  "s1",
+                  "s6"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              },
+              {
+                "avg_ms": null,
+                "confirmed": false,
+                "link": [
+                  "s5",
+                  "s8"
+                ],
+                "loss_pct": 0.0,
+                "pair": null
+              },
+              {
+                "avg_ms": null,
+                "confirmed": false,
+                "link": [
+                  "s12",
+                  "s17"
+                ],
+                "loss_pct": 0.0,
+                "pair": null
+              }
+            ],
+            "confirmed": [
+              "s1",
+              "s6"
+            ],
+            "localization_time_ms": 357.11145401000977,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s1",
+                  "s6"
+                ]
+              },
+              {
+                "confidence": 0.5008080068751661,
+                "link": [
+                  "s5",
+                  "s8"
+                ]
+              },
+              {
+                "confidence": 0.4950145638359835,
+                "link": [
+                  "s12",
+                  "s17"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 4,
+          "trial_runtime_s": 88.10118198394775,
+          "truth": [
+            "s1",
+            "s6"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 18.736
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 21.569
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 19.903
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.371
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 5.686
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.168
+            }
+          ],
+          "kind": "drop",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 0.0,
+            "impacted_rtt_delta_ms": 13.327666666666666,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": 0.0
+          },
+          "mars": {
+            "abnormal_paths": [],
+            "causes": [],
+            "localization_time_ms": 0.026941299438476562,
+            "ranked_links": [],
+            "truth_rank": 1
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 831534,
+              "gap_max_us": 20421381,
+              "packets": 569,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 831534,
+              "gap_max_us": 20420188,
+              "packets": 569,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 831534,
+              "gap_max_us": 20419013,
+              "packets": 569,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "005_drop_s13_s24",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": 21.569,
+                "confirmed": false,
+                "link": [
+                  "s13",
+                  "s24"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 21.569,
+                "confirmed": false,
+                "link": [
+                  "s24",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 21.569,
+                "confirmed": false,
+                "link": [
+                  "s15",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              }
+            ],
+            "confirmed": null,
+            "localization_time_ms": 183.88724327087402,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s13",
+                  "s24"
+                ]
+              },
+              {
+                "confidence": 0.7473222502022687,
+                "link": [
+                  "s24",
+                  "s9"
+                ]
+              },
+              {
+                "confidence": 0.6401654622316241,
+                "link": [
+                  "s15",
+                  "s9"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 5,
+          "trial_runtime_s": 19.147894859313965,
+          "truth": [
+            "s13",
+            "s24"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 5.231
+            },
+            {
+              "loss_pct": 1.1,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 56.594
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 5.602
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.957
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 4.872
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 6.571
+            }
+          ],
+          "kind": "queue",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 1.1,
+            "impacted_rtt_delta_ms": 51.722,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": -1.8474999999999997
+          },
+          "mars": {
+            "abnormal_paths": [
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ]
+            ],
+            "causes": [
+              [
+                "delay/process-rate",
+                5000000000.0,
+                [
+                  "h1",
+                  "s1"
+                ]
+              ]
+            ],
+            "localization_time_ms": 0.11754035949707031,
+            "ranked_links": [
+              [
+                "s1",
+                "s6"
+              ],
+              [
+                "s13",
+                "s21"
+              ],
+              [
+                "s15",
+                "s9"
+              ],
+              [
+                "s21",
+                "s22"
+              ],
+              [
+                "s22",
+                "s23"
+              ]
+            ],
+            "truth_rank": 2
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 869334,
+              "gap_max_us": 18572141,
+              "packets": 594,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 869334,
+              "gap_max_us": 18571941,
+              "packets": 594,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 869334,
+              "gap_max_us": 18571660,
+              "packets": 594,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "006_queue_s13_s21",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": 56.594,
+                "confirmed": true,
+                "link": [
+                  "s13",
+                  "s21"
+                ],
+                "loss_pct": 1.1,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 56.594,
+                "confirmed": true,
+                "link": [
+                  "s21",
+                  "s22"
+                ],
+                "loss_pct": 1.1,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              },
+              {
+                "avg_ms": 56.594,
+                "confirmed": true,
+                "link": [
+                  "s22",
+                  "s23"
+                ],
+                "loss_pct": 1.1,
+                "pair": [
+                  "h1",
+                  "h3"
+                ]
+              }
+            ],
+            "confirmed": [
+              "s13",
+              "s21"
+            ],
+            "localization_time_ms": 261.2440586090088,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s13",
+                  "s21"
+                ]
+              },
+              {
+                "confidence": 0.7276289987347687,
+                "link": [
+                  "s21",
+                  "s22"
+                ]
+              },
+              {
+                "confidence": 0.5786536558972237,
+                "link": [
+                  "s22",
+                  "s23"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 6,
+          "trial_runtime_s": 17.530189275741577,
+          "truth": [
+            "s13",
+            "s21"
+          ]
+        },
+        {
+          "after": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": null
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": null
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": null
+            }
+          ],
+          "before": [
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h2"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 8.027
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h1",
+                "h3"
+              ],
+              "path": [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              "ping_avg_ms": 6.194
+            },
+            {
+              "loss_pct": 0.0,
+              "pair": [
+                "h4",
+                "h2"
+              ],
+              "path": [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              "ping_avg_ms": 7.549
+            }
+          ],
+          "kind": "cut",
+          "latency_loss_summary": {
+            "impacted_loss_delta_pct": 0.0,
+            "impacted_rtt_delta_ms": 1000.0,
+            "unaffected_loss_delta_pct": 0.0,
+            "unaffected_rtt_delta_ms": 0.0
+          },
+          "mars": {
+            "abnormal_paths": [
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ],
+              [
+                "h1",
+                "s1",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s21",
+                "s22",
+                "s23",
+                "h3"
+              ],
+              [
+                "h4",
+                "s7",
+                "s6",
+                "s4",
+                "s15",
+                "s9",
+                "s24",
+                "s13",
+                "s14",
+                "h2"
+              ]
+            ],
+            "causes": [
+              [
+                "delay/process-rate",
+                5000000000.0,
+                [
+                  "s15",
+                  "s9"
+                ]
+              ]
+            ],
+            "localization_time_ms": 0.13566017150878906,
+            "ranked_links": [
+              [
+                "s15",
+                "s9"
+              ],
+              [
+                "s13",
+                "s24"
+              ],
+              [
+                "s15",
+                "s4"
+              ],
+              [
+                "s4",
+                "s6"
+              ],
+              [
+                "s24",
+                "s9"
+              ]
+            ],
+            "truth_rank": 2
+          },
+          "monitor_features_sample": {
+            "s13": {
+              "bytes": 422634,
+              "gap_max_us": 3010725,
+              "packets": 286,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s15": {
+              "bytes": 1752270,
+              "gap_max_us": 25031075,
+              "packets": 1171,
+              "probes": 0,
+              "warnings": 0
+            },
+            "s6": {
+              "bytes": 1752270,
+              "gap_max_us": 25031532,
+              "packets": 1171,
+              "probes": 0,
+              "warnings": 0
+            }
+          },
+          "name": "007_cut_s13_s24",
+          "themis": {
+            "active_probe_results": [
+              {
+                "avg_ms": null,
+                "confirmed": true,
+                "link": [
+                  "s13",
+                  "s24"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              },
+              {
+                "avg_ms": null,
+                "confirmed": true,
+                "link": [
+                  "s24",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              },
+              {
+                "avg_ms": null,
+                "confirmed": true,
+                "link": [
+                  "s15",
+                  "s9"
+                ],
+                "loss_pct": 0.0,
+                "pair": [
+                  "h1",
+                  "h2"
+                ]
+              }
+            ],
+            "confirmed": [
+              "s13",
+              "s24"
+            ],
+            "localization_time_ms": 181.8380355834961,
+            "pfls": [
+              {
+                "confidence": 1.0,
+                "link": [
+                  "s13",
+                  "s24"
+                ]
+              },
+              {
+                "confidence": 0.7473222502022687,
+                "link": [
+                  "s24",
+                  "s9"
+                ]
+              },
+              {
+                "confidence": 0.6401654622316241,
+                "link": [
+                  "s15",
+                  "s9"
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "truth_rank": 1
+          },
+          "trial": 7,
+          "trial_runtime_s": 25.22263765335083,
+          "truth": [
+            "s13",
+            "s24"
+          ]
+        }
+      ],
+      "summary": {
+        "mars_mean_latency_ms": 0.14004111289978027,
+        "mars_mean_rank": 2.125,
+        "mars_top3": 0.75,
+        "mean_impacted_loss_delta_pct": 0.3125,
+        "mean_impacted_rtt_delta_ms": 284.0378958333333,
+        "mean_trial_runtime_s": 28.602415591478348,
+        "scenarios": 8,
+        "themis_mean_latency_ms": 257.3657035827637,
+        "themis_mean_probes": 3.0,
+        "themis_top1": 1.0,
+        "themis_top3": 1.0
+      },
+      "switches": 24,
+      "topology": "amres"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>MARS/Themis Current Results</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #111827;
+      background: #f8fafc;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+    }
+    p {
+      color: #475569;
+      margin: 0 0 22px;
+      line-height: 1.45;
+    }
+    section {
+      margin: 22px 0;
+      padding: 0;
+      background: transparent;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #d8dee9;
+      background: #fff;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #d8dee9;
+    }
+    td, th {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MARS/Themis Current Experiment Results</h1>
+    <p>Generated from the CSV summaries currently present under <code>results/</code>. Latency chart uses a log scale because MARS control-plane ranking and Themis active probing differ by several orders of magnitude in these runs.</p>
+    <section><h2>Current observed accuracy</h2><img src="current_accuracy.svg" alt="Current observed accuracy"/></section>
+<section><h2>Current observed latency</h2><img src="current_latency_log.svg" alt="Current observed latency"/></section>
+<section><h2>Current observed mean rank</h2><img src="current_mean_rank.svg" alt="Current observed mean rank"/></section>
+<section><h2>Current observed overhead</h2><img src="current_overhead.svg" alt="Current observed overhead"/></section>
+<section><h2>Current observed RTT signal</h2><img src="current_rtt_signal.svg" alt="Current observed RTT signal"/></section>
+<section><h2>Current observed runtime</h2><img src="current_runtime.svg" alt="Current observed runtime"/></section>
+<section><h2>Topology family sensitivity</h2><img src="family_sensitivity.svg" alt="Topology family sensitivity"/></section>
+<section><h2>XGBoost subset accuracy</h2><img src="xgboost_subset_accuracy.svg" alt="XGBoost subset accuracy"/></section>
+<section><h2>Fault type breakdown</h2><img src="fault_type_breakdown.svg" alt="Fault type breakdown"/></section>
+<section><h2>Topology links vs MARS Top-3</h2><img src="topology_links_vs_mars_top3.svg" alt="Topology links vs MARS Top-3"/></section>
+<section><h2>MARS ablation Top-3</h2><img src="mars_ablation_top3.svg" alt="MARS ablation Top-3"/></section>
+    <section>
+      <h2>Data sources</h2>
+      <table>
+        <thead><tr><th>CSV</th><th>Rows used</th></tr></thead>
+        <tbody><tr><td>results/real_summary_h8_observed.csv</td><td>7 rows</td></tr>
+<tr><td>results/topology_sensitivity_h8_observed.csv</td><td>4 rows</td></tr>
+<tr><td>results/themis_xgboost_paper_subset_summary.csv</td><td>3 rows</td></tr>
+<tr><td>results/fault_type_breakdown.csv</td><td>4 rows</td></tr>
+<tr><td>results/topology_structure_metrics.csv</td><td>7 rows</td></tr>
+<tr><td>results/mars_ablation.csv</td><td>10 rows</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

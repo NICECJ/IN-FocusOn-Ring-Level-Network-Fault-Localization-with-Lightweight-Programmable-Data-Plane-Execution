@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Topology Structure vs MARS Accuracy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="42" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Topology Structure vs MARS Accuracy</text>
+<text x="36" y="68" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Source: results/topology_structure_metrics.csv; each point is one topology.</text>
+<line x1="86.0" y1="104" x2="86.0" y2="536" stroke="#d8dee9"/>
+<text x="86.0" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.00</text>
+<line x1="283.6" y1="104" x2="283.6" y2="536" stroke="#d8dee9"/>
+<text x="283.6" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">43.0</text>
+<line x1="481.2" y1="104" x2="481.2" y2="536" stroke="#d8dee9"/>
+<text x="481.2" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">86.0</text>
+<line x1="678.8" y1="104" x2="678.8" y2="536" stroke="#d8dee9"/>
+<text x="678.8" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">129</text>
+<line x1="876.4" y1="104" x2="876.4" y2="536" stroke="#d8dee9"/>
+<text x="876.4" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">172</text>
+<line x1="1074.0" y1="104" x2="1074.0" y2="536" stroke="#d8dee9"/>
+<text x="1074.0" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">215</text>
+<line x1="86" y1="536.0" x2="1074" y2="536.0" stroke="#d8dee9"/>
+<text x="76" y="540.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.00</text>
+<line x1="86" y1="449.6" x2="1074" y2="449.6" stroke="#d8dee9"/>
+<text x="76" y="453.6" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.22</text>
+<line x1="86" y1="363.2" x2="1074" y2="363.2" stroke="#d8dee9"/>
+<text x="76" y="367.2" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.45</text>
+<line x1="86" y1="276.8" x2="1074" y2="276.8" stroke="#d8dee9"/>
+<text x="76" y="280.8" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.67</text>
+<line x1="86" y1="190.4" x2="1074" y2="190.4" stroke="#d8dee9"/>
+<text x="76" y="194.4" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">0.90</text>
+<line x1="86" y1="104.0" x2="1074" y2="104.0" stroke="#d8dee9"/>
+<text x="76" y="108.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#64748b">1.12</text>
+<line x1="86" y1="536" x2="1074" y2="536" stroke="#334155" stroke-width="1.4"/>
+<line x1="86" y1="104" x2="86" y2="536" stroke="#334155" stroke-width="1.4"/>
+<text x="580.0" y="596" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#334155">Links</text>
+<text x="18" y="320.0" transform="rotate(-90 18 320.0)" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#334155">MARS Top-3</text>
+<circle cx="118.2" cy="150.3" r="6" fill="#2563eb"/>
+<text x="127.2" y="142.3" font-family="Arial, sans-serif" font-size="11" fill="#111827">Sanren</text>
+<circle cx="191.7" cy="278.9" r="6" fill="#2563eb"/>
+<text x="200.7" y="270.9" font-family="Arial, sans-serif" font-size="11" fill="#111827">Amres</text>
+<circle cx="283.6" cy="214.6" r="6" fill="#2563eb"/>
+<text x="292.6" y="206.6" font-family="Arial, sans-serif" font-size="11" fill="#111827">Carnet</text>
+<circle cx="233.0" cy="246.7" r="6" fill="#2563eb"/>
+<text x="242.0" y="238.7" font-family="Arial, sans-serif" font-size="11" fill="#111827">Fat-tree k=4</text>
+<circle cx="582.2" cy="150.3" r="6" fill="#2563eb"/>
+<text x="591.2" y="142.3" font-family="Arial, sans-serif" font-size="11" fill="#111827">Fat-tree k=6</text>
+<circle cx="968.1" cy="150.3" r="6" fill="#2563eb"/>
+<text x="977.1" y="142.3" font-family="Arial, sans-serif" font-size="11" fill="#111827">Spine-leaf 8x24</text>
+<circle cx="490.3" cy="150.3" r="6" fill="#2563eb"/>
+<text x="499.3" y="142.3" font-family="Arial, sans-serif" font-size="11" fill="#111827">WAN mesh 64</text>
+</svg>

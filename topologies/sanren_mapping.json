@@ -1,0 +1,44 @@
+{
+  "s1": {
+    "internal": true,
+    "label": "Johannesburg",
+    "topology_zoo_id": 0,
+    "type": null
+  },
+  "s2": {
+    "internal": true,
+    "label": "Pretoria",
+    "topology_zoo_id": 1,
+    "type": null
+  },
+  "s3": {
+    "internal": true,
+    "label": "Durban",
+    "topology_zoo_id": 2,
+    "type": null
+  },
+  "s4": {
+    "internal": true,
+    "label": "Bloemfontein",
+    "topology_zoo_id": 3,
+    "type": null
+  },
+  "s5": {
+    "internal": true,
+    "label": "East London",
+    "topology_zoo_id": 4,
+    "type": null
+  },
+  "s6": {
+    "internal": true,
+    "label": "Port Elizabeth",
+    "topology_zoo_id": 5,
+    "type": null
+  },
+  "s7": {
+    "internal": true,
+    "label": "Cape Town",
+    "topology_zoo_id": 6,
+    "type": null
+  }
+}

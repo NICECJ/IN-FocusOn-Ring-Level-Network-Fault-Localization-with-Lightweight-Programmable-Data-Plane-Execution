@@ -1,0 +1,5 @@
+fault_kind,trials,mars_top3,mars_mean_rank,mars_fault_type_accuracy,mars_fault_type_samples,themis_top1,themis_top3,themis_mean_rank,impacted_rtt_delta_ms,impacted_loss_delta_pct
+cut,7,0.7142857142857143,3.7142857142857144,0.0,0,0.0,0.14285714285714285,3.7142857142857144,1000.0,0.0
+delay,10,1.0,1.6,0.0,0,0.0,0.0,4.0,71.0509,0.0
+drop,10,0.9,1.5,0.0,0,0.0,0.2,3.8,10.617350000000002,4.915
+queue,7,0.8571428571428571,2.5714285714285716,0.0,0,0.0,0.0,4.0,43.440428571428576,0.31428571428571433

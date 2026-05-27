@@ -1,0 +1,2 @@
+source_file,topology,switches,links,hosts,themis_model,detection_mode,traffic_pair_count,scenarios,mars_top3,mars_mean_rank,mars_mean_latency_ms,themis_top1,themis_top3,themis_mean_probes,themis_mean_latency_ms,mean_impacted_rtt_delta_ms,mean_unaffected_rtt_delta_ms,mean_impacted_loss_delta_pct,mean_unaffected_loss_delta_pct,mean_trial_runtime_s
+topology_zoo_real_sanren_dataplane_centroid_h6_t2.json,sanren,7,7,6,centroid,dataplane,6,2,0.5,5.0,0.04076957702636719,1.0,1.0,3.0,4.989147186279297,41.166,0.30849999999999994,2.7,0.0,32.92251491546631

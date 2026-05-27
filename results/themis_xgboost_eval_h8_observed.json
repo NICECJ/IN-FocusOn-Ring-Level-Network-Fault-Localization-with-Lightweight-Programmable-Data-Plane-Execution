@@ -1,0 +1,151 @@
+{
+  "dataset": "datasets/themis_trials_h8_observed.csv",
+  "results": [
+    {
+      "labels_path": "build/themis_xgboost_models_h8/amres_labels.json",
+      "mean_inference_time_ms": 0.3523826599121094,
+      "mean_rank": 3.0,
+      "model_path": "build/themis_xgboost_models_h8/amres.json",
+      "predictions": [
+        {
+          "fault_kind": "queue",
+          "pfls": [
+            "s1-s6",
+            "s13-s21",
+            "s24-s9"
+          ],
+          "rank": 3,
+          "top1": 0,
+          "top3": 1,
+          "trial": "2",
+          "truth": "s24-s9"
+        }
+      ],
+      "rows": 6,
+      "test_rows": 3,
+      "test_rows_seen_labels": 1,
+      "test_rows_unseen_labels": 2,
+      "top1": 0.0,
+      "top3": 1.0,
+      "topology": "amres",
+      "train_label_count": 3,
+      "train_rows": 3,
+      "train_time_ms": 5.092144012451172
+    },
+    {
+      "labels_path": "build/themis_xgboost_models_h8/carnet_labels.json",
+      "mean_inference_time_ms": 0.0,
+      "mean_rank": 0.0,
+      "model_path": "build/themis_xgboost_models_h8/carnet.json",
+      "predictions": [],
+      "rows": 6,
+      "test_rows": 3,
+      "test_rows_seen_labels": 0,
+      "test_rows_unseen_labels": 3,
+      "top1": 0.0,
+      "top3": 0.0,
+      "topology": "carnet",
+      "train_label_count": 3,
+      "train_rows": 3,
+      "train_time_ms": 4.322528839111328
+    },
+    {
+      "labels_path": "build/themis_xgboost_models_h8/fattree_k4_labels.json",
+      "mean_inference_time_ms": 0.0,
+      "mean_rank": 0.0,
+      "model_path": "build/themis_xgboost_models_h8/fattree_k4.json",
+      "predictions": [],
+      "rows": 4,
+      "test_rows": 2,
+      "test_rows_seen_labels": 0,
+      "test_rows_unseen_labels": 2,
+      "top1": 0.0,
+      "top3": 0.0,
+      "topology": "fattree_k4",
+      "train_label_count": 2,
+      "train_rows": 2,
+      "train_time_ms": 3.401041030883789
+    },
+    {
+      "labels_path": "build/themis_xgboost_models_h8/fattree_k6_labels.json",
+      "mean_inference_time_ms": 0.2765655517578125,
+      "mean_rank": 2.0,
+      "model_path": "build/themis_xgboost_models_h8/fattree_k6.json",
+      "predictions": [
+        {
+          "fault_kind": "queue",
+          "pfls": [
+            "s16-s21",
+            "s42-s44"
+          ],
+          "rank": 2,
+          "top1": 0,
+          "top3": 1,
+          "trial": "2",
+          "truth": "s42-s44"
+        }
+      ],
+      "rows": 4,
+      "test_rows": 2,
+      "test_rows_seen_labels": 1,
+      "test_rows_unseen_labels": 1,
+      "top1": 0.0,
+      "top3": 1.0,
+      "topology": "fattree_k6",
+      "train_label_count": 2,
+      "train_rows": 2,
+      "train_time_ms": 3.4782886505126953
+    },
+    {
+      "labels_path": "build/themis_xgboost_models_h8/sanren_labels.json",
+      "mean_inference_time_ms": 0.0,
+      "mean_rank": 0.0,
+      "model_path": "build/themis_xgboost_models_h8/sanren.json",
+      "predictions": [],
+      "rows": 6,
+      "test_rows": 3,
+      "test_rows_seen_labels": 0,
+      "test_rows_unseen_labels": 3,
+      "top1": 0.0,
+      "top3": 0.0,
+      "topology": "sanren",
+      "train_label_count": 3,
+      "train_rows": 3,
+      "train_time_ms": 3.919839859008789
+    },
+    {
+      "labels_path": "build/themis_xgboost_models_h8/spineleaf_8x24_labels.json",
+      "mean_inference_time_ms": 0.0,
+      "mean_rank": 0.0,
+      "model_path": "build/themis_xgboost_models_h8/spineleaf_8x24.json",
+      "predictions": [],
+      "rows": 4,
+      "test_rows": 2,
+      "test_rows_seen_labels": 0,
+      "test_rows_unseen_labels": 2,
+      "top1": 0.0,
+      "top3": 0.0,
+      "topology": "spineleaf_8x24",
+      "train_label_count": 2,
+      "train_rows": 2,
+      "train_time_ms": 3.4008026123046875
+    },
+    {
+      "labels_path": "build/themis_xgboost_models_h8/wanmesh_64_labels.json",
+      "mean_inference_time_ms": 0.0,
+      "mean_rank": 0.0,
+      "model_path": "build/themis_xgboost_models_h8/wanmesh_64.json",
+      "predictions": [],
+      "rows": 4,
+      "test_rows": 2,
+      "test_rows_seen_labels": 0,
+      "test_rows_unseen_labels": 2,
+      "top1": 0.0,
+      "top3": 0.0,
+      "topology": "wanmesh_64",
+      "train_label_count": 2,
+      "train_rows": 2,
+      "train_time_ms": 3.6962032318115234
+    }
+  ]
+}

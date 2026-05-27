@@ -1,0 +1,5 @@
+family,topologies,count,mars_top3,mars_mean_rank,mars_mean_latency_ms,mars_fault_type_accuracy,themis_top1,themis_top3,themis_mean_probes,themis_mean_latency_ms,mean_impacted_rtt_delta_ms,mean_trial_runtime_s,dominant_risk
+data-center/fat-tree,"fattree_k4,fattree_k6",2,0.875,2.375,0.09053945541381836,0.0,0.0,0.0,3.0,3613.096296787262,279.2555625,45.46870270371437,Themis PFLS misses faults under sparse observed traffic/model mismatch
+data-center/spine-leaf,spineleaf_8x24,1,1.0,1.5,0.08147954940795898,0.0,0.0,0.0,3.0,4859.723210334778,282.17875,47.116823613643646,Themis PFLS misses faults under sparse observed traffic/model mismatch
+topology-zoo/wan,"amres,carnet,sanren",3,0.8333333333333334,2.388888888888889,0.22833877139621314,0.0,0.0,0.16666666666666666,3.0,542.5958368513319,201.77811111111112,43.50049946043226,Themis PFLS misses faults under sparse observed traffic/model mismatch
+wide-area/mesh,wanmesh_64,1,1.0,1.75,0.07838010787963867,0.0,0.0,0.0,3.0,13901.34072303772,281.5,54.64193511009216,Themis PFLS misses faults under sparse observed traffic/model mismatch

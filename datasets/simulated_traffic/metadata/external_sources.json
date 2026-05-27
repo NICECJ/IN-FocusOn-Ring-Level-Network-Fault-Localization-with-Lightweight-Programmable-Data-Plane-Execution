@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Wireshark SampleCaptures",
+    "url": "https://wiki.wireshark.org/SampleCaptures",
+    "use": "Small classic protocol captures; current local corpus is downloaded from this source.",
+    "downloaded_by_default": true
+  },
+  {
+    "name": "MAWI/WIDE Traffic Archive",
+    "url": "https://mawi.wide.ad.jp/mawi/",
+    "use": "Anonymized backbone traffic traces for larger WAN-scale experiments.",
+    "downloaded_by_default": false
+  },
+  {
+    "name": "CAIDA Passive Anonymized Internet Traces",
+    "url": "https://www.caida.org/catalog/datasets/passive_dataset/",
+    "use": "High-volume anonymized internet traces; useful for scale and heavy-tail traffic profiles.",
+    "downloaded_by_default": false
+  },
+  {
+    "name": "Canadian Institute for Cybersecurity Datasets",
+    "url": "https://www.unb.ca/cic/datasets/",
+    "use": "Security and IDS traffic datasets for attack/background classification experiments.",
+    "downloaded_by_default": false
+  }
+]

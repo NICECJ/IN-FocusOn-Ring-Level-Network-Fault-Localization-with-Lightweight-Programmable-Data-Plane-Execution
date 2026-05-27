@@ -1,0 +1,2064 @@
+     Themis: A Passive-Active Hybrid Framework with In-Network
+     Intelligence for Lightweight Failure Localization
+     Qing Lia,∗,1 , Jingyu Xiaoa,b,1 , Dan Zhaoa , Xudong Zuob , Wenxin Tangc and Yong Jianga,b
+     a Peng Cheng Laboratory, Shenzhen, 518040, Guangdong, China
+                                                                                                                     iew
+                                                                                                                         ed
+     b Tsinghua Shenzhen International Graduate School, Tsinghua, Shenzhen, 518055, Guangdong, China
+     c Jilin University, Changchun, 130012, Jilin, China
+
+
+
+     ARTICLE INFO                                          ABSTRACT
+     Keywords:                             背景部分            The fast and efficient failure detection and localization is essential for stable network transmission. Un-
+     Failure Localization                                  fortunately, existing schemes suffer from a few drawbacks such as significant resource consumption,
+     Programmable Switch                                   lack of support for fast online failure localization, and limited applicable topologies. In this paper,
+     ML-based Networking Systems                           we design Themis, a lightweight learning-based failure localization scheme for general networks.
+
+
+
+
+                                                           tp
+                                                           In the data plane, Themis achieves line-speed high performance failure detection using in-network
+                                                           classifiers and fine-grained traffic features. To reduce communication overhead, only coarse-grained
+                                                           traffic features are reported to the control plane for localization when a failure occurs. In the control
+                                                           plane, we propose a two-stage passive-active hybrid failure localization approach to accurately locate
+                                                           the failure without incurring excessive probing traffic. First, passive detection is conducted through
+
+
+
+
+                                                             ee
+                                                           the lightweight model XGBoost to infer a Potential Failure Link Set (PFLS). Then, active detection
+                                                           is done by only sending out probing packets to locations in the PFLS for precise failure localization.
+                                                           Comprehensive experiments demonstrate that Themis achieves ms-level failure localization with at
+                                                           least 95.63% accuracy, while saving 87.41% of bandwidth and 41.88% of hardware resource overhead
+                                                           on average compared with the state-of-the-art schemes.
+
+
+
+     1. Introduction
+                                                               rr                         An efficient network failure localization scheme for gen-
+                                                                                      eral networks should have the following characteristics:
+
+
+
+
+                                                                 ev
+         In order to provide high-quality transmission services for
+     a wide range of applications, modern networks continue to                             • Lightweight: It must cause low overhead on network
+     grow rapidly in size and complexity, often housing tens of                              bandwidth and device resources. 轻量、快速、可扩展性
+     thousands of network devices and links [1, 2]. The drastic
+     growth in network size and complexity makes network oper-                             • Fast: It is necessary to locate the failure quickly to
+     ation and management even more challenging. In particular,                              ensure rapid network recovery.
+     in failure management, the large number of network devices                            • Precise: It must be able to precisely locate the failure
+     and links means that failures occur with high frequency and                             for further recovery.
+     are difficult to detect and locate.
+
+                                           no
+         To meet Service-Level Agreement (SLA) requirements,
+     Internet Service Providers (ISP) need to ensure network
+     uptime, system response time and network system repair
+     time. The network downtime caused by failures will lead to
+                                                                                           • Universal: It should work universally on all different 的点是被动探
+                                                                                             types of topologies.                                   测与主动探测
+
+                                                                                          However, none of existing failure localization schemes 主动探测和被
+                                                                                      meet all the above requirements. Active detection schemes 动探测的一个
+                                                                                                                                                                         本篇文章主打
+
+
+                                                                                                                                                                         相结合，他的
+                                                                                                                                                                         动机就是现有
+
+
+     costly problems. Failing to guarantee the SLAs can cause                                                                                        缺点
+                                                                                      [2, 4, 5] periodically generate probe packets, which aggra-
+     serious economic losses for ISPs. [3] reports that network
+
+
+                     rin
+     links and network devices fail 40 times and 5 times a day
+     on average in data centers, respectively. Worse still, it takes
+     hours or even days to locate and repair a failure each time.
+
+                         t
+     Some links and forwarding nodes carry critical traffic where
+     a temporary disruption might cause billions of dollars in
+                                                                                      vates the network burden and take a long time to locate
+                                                                                      failure. Fine-granularity telemetry-based [6, 7, 8, 9] schemes 这个部分
+                                                                                      increase the controller burden and bandwidth overhead. Data 故障定位
+                                                                                      center [10] schemes exploit the symmetry of data center 分为三种
+                                                                                      topologies with poor performance in general topologies.
+                                                                                                                                                      将现有的
+
+
+                                                                                                                                                      ，主动探
+                                                                                                                                                      测细粒度
+                                                                                          To address these issues, we propose Themis, a learning- 遥测技术
+     damages. Detecting and locating network failures is there-                                                                                       、数据中
+                                                                                      based failure localization system based on programmable 心专用方
+
+
+      ep
+     fore essential in order to recover quickly from them and
+     reduce losses.
+         ∗ Corresponding author
+
+             liq@pcl.ac.cn (Q. Li); jy-xiao21@mails.tsinghua.edu.cn (J. Xiao);
+     zhaod01@pcl.ac.cn (D. Zhao); zuoxd20@mails.tsinghua.edu.cn (X. Zuo);
+     tangwx9919@mails.jlu.edu.cn (W. Tang); jiangy@sz.tsinghua.edu.cn (Y.
+                                                                                      switches, which provides fast and precise failure localization 案
+                                                                                      while only incurring small overhead. Moreover, the Themis
+                                                                                      can be adopted in general topologies.
+                                                                                          Based on our observations (§2.2), failures may be de-
+                                                                                      tected and located by mining changes in traffic. However,
+
+Pr   Jiang)
+           ORCID (s): 0000-0002-6071-473X (Q. Li); 0000-0002-2394-2995 (J.
+     Xiao); 0000-0001-9016-5594 (D. Zhao); 0000-0001-7535-7950 (X. Zuo);
+     0000-0002-9156-0251 (W. Tang); 0000-0002-4260-1395 (Y. Jiang)
+         1 The first two authors contribute equally.
+                                                                                      the normal end of small flows can be mistaken for failures.
+                                                                                      Therefore, Themis first implements an in-network big flow
+                                                                                      classifier on the data plane to filter them out. Then, Themis
+                                                                                      implements an in-network classifier on the data plane for
+                                                                                      failure occurrence detection. When a failure is detected, data
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                                     Page 1 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     is reported to the controller for further failure localization,   have been proposed. In Table 1, we summarize the state-
+     which alleviates the pressure on the controller caused by         of-the-art failure localization schemes. 1) The ping-based
+
+
+
+
+                                                                                                iew
+     periodic data reporting and eliminates the need for a priori      schemes (e.g., PingMesh [2], NetBouncer [5]) and the to-
+     knowledge to formulate trigger rules.                             mography schemes (e.g., deTector [4], Netdiagnoser [13])
+         On the control plane, Themis utilizes a two-stage hybrid      periodically generate probe packets. Not only the probe
+     passive-active failure localization approach. First, Themis       packets consume a lot of network bandwidth, but also the
+     employs a machine learning model to infer the area of             forwarding rules for these probe packets consume expensive
+     the failure. Then, Themis uses a few probe packets for            ternary content addressable memory (TCAM) resources on
+     precise failure localization. In this way, both the reliance
+     on path information and the large overhead of periodic
+     detection packets are avoided. It is worth noting that, Themis
+     collects the features of inner-topology source-destination
+     pairs for failure area inference. Thus, it avoids using the
+     packet-level and flow-level features that bring considerable
+                                                                                                    ed
+                                                                       the switches. Besides, the long probing time leads to un-
+                                                                       bearable failure localization latency. 2) Failure localization
+                                                                       methods based on path information [10, 14] exploit topo-
+                                                                       logical symmetry and equal cost multiple paths (ECMP) of
+                                                                       data centers, whose performance are poor in asymmetric
+                                                                       topology. 007 [15] detects retransmitted packets on the data
+     overhead to the data and control planes. Themis adopts an         center hosts, however, it is impossible to have access to the
+
+
+
+                                                   tp
+     interpretable and lightweight model, i.e., XGBoost [11],
+     to collect short-time traffic change features based on time
+     windows to achieve millisecond level failure localization.
+         Our major contributions are summarized as follow.
+                                                                       hosts in general networks. 3) NetSight [16], EverFlow [6],
+                                                                       LossRadar [8] and NetSeer [7] use the telemetry approach,
+                                                                       which periodically reports packet/flow information to the
+                                                                       controller. Thus, they place a heavy burden on the controller
+
+
+
+                                                     ee
+                                                                       and are very inefficient because most of the information is
+         • We propose Themis, a passive-active hybrid failure lo-      useless with no failure. 4) SyNDB [17] is a debugging tool
+           calization scheme, which first employs an in-network        that requires packet history, which not only puts heavy bur-
+           classifier to detect the occurrence of the failure, then    den on controller, but also the need for human intervention
+
+
+
+
+                                                       rr
+           infers the failure area by passive detection, and finally   can lead to failure localization delay.
+           performs active detection for precise failure localiza-          In conclusion, the current schemes either impose the
+           tion. It avoids excessive data transmission and probe       large overhead on the controller and bandwidth, or do not
+           bandwidth, while ensuring fast and precise failure          allow for fast and precise failure localization on general
+
+
+
+                                                         ev
+           localization.(§3)                                           topologies. None of them can satisfy all four requirements
+         • To the best of our knowledge, this is the first work        of lightweight, fast, precise and universal.
+           that applys in-network intelligence to network fail-
+           ure detection (§4.3). Themis implements in-network          2.2. Motivation and Challenge
+           based on knowledge distillation using Mouskia [12],             To avoid the drawbacks of the current schemes, we aim
+           while Themis make adaptive optimisations to halve P4        to design a hybrid scheme of passive failure area inference
+           entries and reduce inference latency. (§6.2.4)              and active failure precise localization. In our scheme, we
+                                                                       employ the in-network passive failure detection to perceive
+
+                                       no
+         • We build a prototype of Themis and deploy it on
+           programmable switch. Besides, we make hardware
+           code optimizations to achieve low resource overhead
+           and high hardware performance.(§6)
+                                                                       the occurrence of the failures and the global passive failure
+                                                                       detection to identify the area of the failures. Our scheme
+                                                                       involves no extra bandwidth overhead as it makes decisions
+                                                                       by analyzing the changes of normal traffic. When the area of
+                                                                       the failures is determined, the active detection is triggered for
+         We evaluate the effectiveness of Themis in failure local-     precise failure localization. In this way, our scheme can both
+
+
+                   rin
+     ization by comprehensive experiments. In O(10ms), Themis
+     achieves a failure localization accuracy of more than 95.63%
+     on all three realworld topologies, with less than 10 monitors
+
+
+                       t
+     deployed. If we deploy more monitors and extend the fail-
+     ure inference area, 99.25% of the failures can be precisely
+                                                                       reduce passive detection data transmission bandwidth and
+                                                                       active detection probe packets overhead. The design of our
+                                                                       scheme is mainly based on the following two observations.
+                                                                           Failures cause changes in flow characteristics. Figure
+                                                                       1 shows the lifeline of the flow before and after it suffered a
+     located. Meanwhile, compared with the existing solutions,         failure. Before the failure, the flow first passes through the
+     Themis saves 87.41% bandwidth and 41.88% hardware re-             slow start phase before the number of packets increases ex-
+
+      ep
+     source on average. It also reduces the packet latency by a
+     factor of three.
+
+     2. Background and Motivation
+                                                                       ponentially, and then enters the congestion avoidance phase,
+                                                                       where the number of data packets increases linearly. After
+                                                                       the failure occurs, congestion window (cwnd) plummets, the
+                                                                       number of data packets drops drastically, and retransmission
+                                                                       packets are generated. According to RFC6298 [20], the next
+                                                                                                                                           我们的动机
+                                                                                                                                           其实也需要
+                                                                                                                                           一段说明为
+                                                                                                                                           什么我们可
+
+
+Pr   2.1. Background
+         As mentioned before, failure localization is always cru-
+     cial for the ISPs to guarantee the stable transmission service.
+     Therefore, a lot of failure detection and localization schemes
+                                                                       retransmission packet is sent after RTO, which causes the
+                                                                       data packet arrival interval to increase. Therefore the flow
+                                                                       characteristics of the timing sequence can imply whether it
+                                                                       suffers from a failure or not.
+                                                                                                                                           以通过时延
+                                                                                                                                           作为我们的
+                                                                                                                                           故障定位的
+                                                                                                                                           依据
+
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                          Page 2 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+                 Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     Table 1
+     Comparison of SOTA failure localization strategies.
+
+
+
+
+                                                                                                                               iew
+                                                                                                                                                                                我的表格应该
+           Tools                      Type        Time            Scenario    Localization        Granularity            Overhead                                  Period       按照这个列举
+                                                                                                                                                                                的这些内容来
+           Tomography[18] Active O(10s)   General                                    Yes            /          Host and Switch           Always                                 写，格式也可
+           Pingmesh[2]    Active O(10s) Data Center                                 Infer           /          Host                      Always                                 以仿照他的
+           NetSight [16]  Active O(10s) Data Center                                  Yes       Packet-level Bandwidth prop. to # packets Always
+           Everflow [6]   Active O(10s) Data Center                                  Yes       Packet-level Bandwidth prop. to # packets Always
+           NetBouncer [5] Active O(10s) Data Center
+           NetSeer [7]
+
+
+
+
+           Themis
+                          Passive O(10s) Data Center
+           Roy et al [10] Passive O(10s) Data Center
+           007 [15]       Passive O(10s) Data Center
+           FlowRadar [19] Passive O(10ms) General
+           LossRadar [8] Passive O(10ms) General
+                          Hybrid O(10ms) General
+                                                                                     Yes
+                                                                                     Yes
+                                                                                     Yes
+                                                                                     Yes
+                                                                                     Yes
+                                                                                     Yes
+                                                                                     Yes
+                                                                                                    /
+                                                                                                Flow-level
+                                                                                                Path-level     Host
+                                                                                              Retrans.-level Host
+                                                                                                Flow-level
+                                                                                                               Host
+
+
+                                                                                                                                   ed
+                                                                                                               Memory prop. to # flows
+
+
+                                                                                                               Memory prop. to # flows
+                                                                                             Loss-packet-level Memory prop. to # loss
+                                                                                                                                         Always
+                                                                                                                                         Always
+                                                                                                                                         Always
+                                                                                                                                         Always
+                                                                                                                                         Always
+                                                                                                                                         Always
+                                                                                              Topology-level Memory prop. to #(𝑛𝑜𝑑𝑒𝑠)2 Trigger
+
+
+
+
+                                                                   tp
+        * Hybrid: A combination of passive and active detection.
+        * Topology-level: Themis measures the traffic characteristics between source destination node pairs in the topology.
+
+
+         Failures at different locations in the network lead to
+
+
+
+
+                                                                     ee
+                                                                                                     Monitor Switch         Normal Switch       Host        Affected flow   failure
+     different traffic changes. As shown in Figure 2(a), a failure
+     in 𝑙𝑖𝑛𝑘𝐶−𝐷 (case1) affects the transmissions between <D,                                       Monitor Switch          Normal Switch       Host        Affected flow   failure   这个解释说
+                                                                                                             Case1                                         Case2                      明是我们论
+     A> and between <D, E>, while a failure in 𝑙𝑖𝑛𝑘𝐶−𝐸 (case2)                                 A         B            C          E          A          B           C        E         文可以进行
+     affects the transmissions between <E, A> and between <E,                                                Case1                                         Case2                      一个学习的
+
+
+
+
+                                                                       rr
+                                                                                                        B            C                                             C                  内容，在思
+     D>. As such, failures at different locations cause distin-                               A                                 E           A          B                    E         考引用还是
+     guished through their affected transmissions.                                                                                                                                    自己重新绘
+                                                                                                                                                                                      制一下
+
+                                             failure                                                                  D                                            D
+
+
+
+
+                                                                         ev
+                             linear
+                           increase
+                                                                                             (a) Example of different traffic changes caused by different failure locations.
+                                                                                                          Case3 D                                 Case4 D
+                                                                                                A      B        C           E          A        B        C          E
+          cwnd                               decrease                                                    Case3                                    Case4
+                           exponential                                                         A      B        C           E           A        B       C           E
+                             increase                  retransmission
+
+                   Slow        Congestion        RTO             2RTO        time
+                   Start       avoidance                                                                              D                                            D
+
+          Figure 1: Flow changes before and after the failure.                                                D                                        D
+
+
+
+                                                 no
+         However, designing a lightweight, fast and precise fail-
+     ure localization system is non-trivial. We have encountered
+     the following major challenges:
+         Limited resource on switch: Deciding on the right
+                                                                                              (b) Example of same traffic change caused by different failure locations.
+
+
+
+                                                                                             network to collect data to carve out the traffic situation of 我们的挑战
+                                                                                             the whole network. The higher the number of monitors, the 也很像
+                                                                                                                                                           其实和他的
+
+
+     granularity of measurement is a challenge. Storage and                                  more traffic information is obtained, however, the collection 第一点
+                                                                                                                                                           第三点
+
+
+
+                     rin
+     report of flow-level and packet-level features can lead to
+     the burdensome switch hardware resources and bandwidth
+     overhead. Coarse-grained measurements (such as switch
+
+                         t
+     port counter) are not enough for precise failure localization.
+         Fault traffic identification: On the one hand, due to
+                                                                                             overhead also escalates. Therefore, we need a suitable mon- 第四点
+                                                                                             itor deployment and selection method.
+                                                                                                  Precise failure localization: Sometimes failures at dif-
+                                                                                             ferent locations can have the same effect, making them
+                                                                                             difficult to distinguish. As shown in Figure 2(b), when the
+                                                                                                                                                           作为我们的
+                                                                                                                                                           挑战
+
+
+
+
+     the small number of packets and short duration of small                                 monitor is selected as C, failures in both 𝑙𝑖𝑛𝑘𝐴−𝐵 (Case3)
+                                                                                             and 𝑙𝑖𝑛𝑘𝐵−𝐶 (Case4) cause the transmission traffic between
+
+
+      ep
+     flows, it is difficult to capture the temporal variation of their
+     characteristics. On the other hand, the normal end of flows
+     is noise for failure detection since the occurrence of a failure
+     and the normal end of a flow both lead to traffic changes.
+     Assuming two time windows 𝑤1 and 𝑤2 , the number of
+     packets in 𝑤1 is 100, and in 𝑤2 all flows in 𝑤1 time window
+                                                                                             <A, D> and <A, E> to be affected, so it is difficult to
+                                                                                             distinguish them.
+
+
+                                                                                             3. Themis Overview
+
+Pr   end, which leads to a sharp decrease in the number of packets
+     and resembles the characteristics of a failure.
+         Deployment of failure localization network function:
+     We need to deploy monitors at suitable locations in the
+                                                                                                 In this section, we first provide the overview of Themis
+                                                                                             by introducing the failure occurrence detection and localiza-
+                                                                                             tion workflows and the key functional components. Then, the
+                                                                                             monitor switch selection and deployment are discussed.
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                                                   Page 3 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     3.1. Design Overview                                                    localization strategy can significantly reduce the number of
+         In realworld networks, the occurrence of failure is spo-            probing packets sent for failure localization purpose, and
+
+
+
+
+                                                                                                    iew
+     radic. Periodic data plane fine-grained feature reporting not           thus effectively alleviate the burden on bandwidth resources.
+     only consumes excessive bandwidth and puts greater pres-                     In our work, we focus on a single link failure scenario,
+     sure on the controller, but also affects processing the normal          i.e., a link failure can be detected quickly and recovered
+     packets of data plane to some extent. In Themis, we offload             before another failure occurs. Themis can also be used to
+     the responsibility of failure detection to the data plane so that       detect switch failures in a similar fashion by applying steps
+     reporting to the controller is only triggered when a failure is         in §3.1 to switches instead of links.
+     detected.
+
+                                Control Plane
+                        Failure Locator                    Active Detector
+                                                                                                        ed
+                                                                             3.2. Monitor Selection and Deployment
+                                                                                  For efficient traffic monitoring, the number of monitors
+                                                                             and their locations in the network requires careful considera-
+                                                                             tions. On the one hand, the more the number of monitors, the 我的协同节
+                                                                             more traffic information can be captured to facilitate more 点数量选择
+                                                                                                                                             也应当考虑
+                                                                                                                                              Control Pla
+                                                                             precise failure localization. On the other hand, the increased 这个问题
+
+
+
+                                                           tp
+                 Learning Model
+                                                                             number of monitors not only incurs extra deployment cost,
+                                                                             but also drives up data collection time, bandwidth overhead
+                                                                                              Learning
+                                                                             and controller pressure.
+                                                                                               Model Therefore, a trade-off must be made
+                                                                                                         Configuration File
+                                                                             between the detailedness of captured information and the
+
+
+
+                                                             ee
+                                                                             number of monitors.
+                                                                                  In Themis, a Monitor Selector in the control plane se-
+                                                                             lects monitors using a greedy progressive monitor selec-
+                                                                             tion algorithm, as detailed in Algorithm 1. A monitor can
+
+
+
+
+                                                               rr
+                                                                             only monitor the end-to-end traffic information of source-
+                                    Data Plane                               destination pairs whose shortest paths pass through it. The
+                Big Flow             Failure              Ring               algorithm first establishes the shortest path set 𝑃 for all
+                Detector            Detector             buffer
+                                                                             traffic using Floyd’s algorithm [21], as indicated in lines 3-
+                 packet-level
+                   feature
+
+
+
+          Warning Packet
+                                      flow-level
+                                        feature
+                                  Feature Extractor
+                                                                 ev
+                                                      topology-level
+                                                         feature
+
+
+
+                                                       Probing Packet
+                                                                             5. Then, to cover as much traffic as possible, the algorithm
+                                                                             select monitors iteratively so that in each iteration the node
+                                                                             that offers the maximum information gain 𝑆𝐶𝑂𝑅𝐸 among
+                                                                             all nodes is selected as a monitor, as indicated by Lines 8-12.
+                                                                             The information gain of 𝑛𝑜𝑑𝑒𝑖 is defined as:
+                                                                                       flow-level
+                 Figure 2: Themis framework overview.                              𝑆𝐶𝑂𝑅𝐸(𝑖) =∣ 𝑆𝑖 − 𝑆𝑖 ∩ 𝐶 ∣,                           (1)
+
+
+
+                                            no
+         The workflows of the data plane failure detection and
+     control plane failure localization are presented as follow.
+     Data Plane Failure Occurrence Detection. In the data
+     plane, a Big Flow Detector first filters out small flows using
+                                                                                topology-level
+                                                                             where 𝑆𝑖 denotes the set of shortest paths passing through
+                                                                       𝑛𝑜𝑑𝑒𝑖 , 𝐶 denotes the shortest paths already covered by
+                                                                       monitors selected in the previous iterations. After a switch
+                                                                       is selected, its covered paths are removed from 𝑃 (Line 11).
+                                                                       The algorithm ends when all paths are covered or when
+     a learning model based on packet-level features. Then, for        the    number of monitors reaches the desired number 𝐾.
+     each big flow, a Feature Extractor extracts inner-topologyBig FlowNetwork
+                                                                        Detector
+
+
+
+
+                   rin
+     source-destination level features based on the time windows
+     and store them in the ring buffer. Next, a Failure Detector
+
+
+                       t
+     examines flow’s flow-level features using a learning model
+     to decide whether a failure has occurred. If a failure has been
+     detected, a warning packet is sent to the control plane.
+                                                                                 administrators can also implement other algorithms
+                                                                       or directly use full deployments (all switches are monitors).
+                                                                             Themis adopts a dynamic deployment strategy. The con- 流量监控
+                                                                       trol plane first loads the P4 program loaded to all switches ，动态启
+                                                                       in the offline mode. At this point, the program is in a shut-
+                                                                                                                                     用设备
+
+                                                                       down state to avoid consuming switch resources. Then, the
+     Control Plane Failure Localization. Upon receiving a              Monitor Selector in the controller dynamically selects the
+
+
+      ep
+     warning packet from the data plane, the controller adopts
+     a two-stage localization strategy to locate the failed link effi-
+     ciently. First, a preliminary screening is conducted by a Fail-
+     ure Locator, which feeds inner-topology source-destination
+     level features collected from the monitor to a learning-
+                                                                       monitors, sends the configuration file (includes P4 program,
+                                                                       time window and other parameters) to the data plane and
+                                                                       turns on the failure localization function of the selected
+                                                                       monitors. Such a dynamic deployment strategy guarantees
+                                                                       that monitoring is only activated on a switch when there is
+
+Pr   based classifier to output a list of failure suspects. Then, to
+     precisely pinpoint the failure location, an Active Detector
+     probes the failure suspects using packets with a special
+     mark. The exact failure link is found if a return packet
+     is not received. It is worth noting that, such a two-stage
+                                                                       traffic going through it. As such, resource consumption can
+                                                                       be avoided during idle period.
+
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                              Page 4 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+       Algorithm 1: Monitor Selection Algorithm                         Table 2
+         Input: Monitor number 𝐾, Switch Set 𝑆, Topology                All feature set.
+            𝑡𝑜𝑝𝑜𝑙𝑜𝑔𝑦;
+         Output: Monitor Set 𝑀; 𝑀 ← ∅;
+            𝑃 ← ∅;
+            for (𝑠𝑒𝑛𝑑𝑒𝑟, 𝑟𝑒𝑐𝑒𝑖𝑣𝑒𝑟) ∈ 𝑃 𝑎𝑖𝑟 do
+            𝑝𝑎𝑡ℎ = 𝑓 𝑙𝑜𝑦𝑑(𝑠𝑒𝑛𝑑𝑒𝑟, 𝑟𝑒𝑐𝑒𝑖𝑣𝑒𝑟, 𝑡𝑜𝑝𝑜𝑙𝑜𝑔𝑦);
+                                                                         Type     Name
+                                                                                srcPort
+                                                                                dstPort
+                                                                                ip_ihl
+                                                                                ip_ToS
+                                                                                               iew
+                                                                                               Description
+                                                                                             TCP source port
+                                                                                             TCP destination port
+                                                                                             IP header length
+                                                                                             type of service
+                                                                                                                             16
+                                                                                                                             16
+                                                                                                                             4
+                                                                                                                             8
+                                                                                                                                Bit
+
+
+
+
+                                                                                                   ed
+            𝑃 ← 𝑃 ∪ {𝑝𝑎𝑡ℎ};                                             Packet
+                                                                                ip_TTL       time to live                    8
+                                                                         Level
+            end                                                                 TCP_dataofs TCP data offsets                 4
+            while (𝑃 ≠ ∅)𝑎𝑛𝑑(𝐾 ≠ 0) do                                          TCP_window TCP congection window             16
+                           |       |                                            length       packet length                   16
+            𝑆𝐶𝑂𝑅𝐸(𝑗) = |𝑆𝑗 ∩ 𝑃 |;
+                           |       |                                            SYN_count number of SYN marked packets 4
+            𝑗 = argmax𝑖∈{1,2,…,𝑚} 𝑆𝐶𝑂𝑅𝐸(𝑖);                                     FIN_count    number of FIN marked packets 4
+            𝑀 ← 𝑀 ∪ {𝑗};                                                 Flow packet_count number of packets                 16
+            𝑃 ← 𝑃 ∖𝑆𝑗 ;
+
+
+
+                                                   tp
+                                                                         Level ret_count     number of retransmitted packets 8
+            𝐾 ← 𝐾 − 1;                                                          cwnd_mean average value of sending window 32
+                                                                                gap_max      maximum packet arrival interval 48
+            end
+                                                                                SYN_count number of SYN marked packets 8
+                                                                                FIN_count    number of FIN marked packets 8
+
+
+
+
+                                                     ee
+                                                                        Src-Dst packet_count number of packets               32
+                                                                         Level ret_count     number of retransmitted packets 16
+     4. Data Plane Failure Detection                                            cwnd_mean average value of sending window 32
+        In this section, we elaborate on the design of the key                  gap_max      maximum packet arrival interval 48
+     components in the data plane, i.e., the Feature Extractor, Big
+
+
+
+                                                       rr
+     Flow Detector and the Failure Detector.
+                                                                        It is worth noting that, all packets, regardless of whether it
+     4.1. Feature Extractor                                             belongs to a big flow or a small flow, are considered when
+
+
+
+
+                                                         ev
+          Feature Extractor process traffic and extract features on     calculating the flow-level features, whereas only packets of
+     a variety of measurement granularities. Specifically, it pro-      big flows are considered when calculating the inner-topology
+     vides fine-grained packet-level features and medium-grained        source-destination level features.
+     flow-level features, which are consumed by the Big Flow De-             Packet-level features. The Feature Extractor extracts
+     tector and the Failure Detector within the data plane, respec-     the packet header information and constructs the packet- 他这个有上
+     tively. The Feature Extractor also produces coarse-grained         level feature vector 𝑋 as follows:                             报控制面进
+                                                                                                                                       行一个分析
+     inner-topology source-destination level features, which will                                                                  ，所以需要
+     be reported to the control plane when a failure is detected.          𝑋 = [𝑠𝑟𝑐𝑃 𝑜𝑟𝑡, 𝑑𝑠𝑡𝑃 𝑜𝑟𝑡, 𝑖𝑝_𝑖ℎ𝑙, 𝑖𝑝_𝑇 𝑜𝑆,               整理特征，
+                                                                                                                                   而我们只有
+
+
+
+                                       no
+     Compared with flow-level [7] and packet-level [6] reporting,
+     source-destination level reporting in Themis significantly
+     reduces the communication overhead.
+          The characteristics included in packet-level, flow-level
+     and source-destination level features are listed in Table 2.
+                                                                                  𝑖𝑝_𝑇 𝑇 𝐿, 𝑇 𝐶𝑃 _𝑑𝑎𝑡𝑎𝑜𝑓 𝑠, 𝑇 𝐶𝑃 _𝑤𝑖𝑛𝑑𝑜𝑤, 𝑙𝑒𝑛𝑔𝑡ℎ]. 时延作为唯
+                                                                                                                                   一的分析依
+                                                                                                                               (2) 据，这样子
+
+                                                                            Flow-level features. The flow-level feature matrix of a
+                                                                        flow, identified by the five-tuple (<source ip, destination
+                                                                                                                                   合理吗？？
+
+
+
+     The flow-level and source destination level features are ex-       ip, source port, destination port, protocol>), over 𝑊 time
+     tracted over a time span of 𝑊 time windows. To ensure con-
+
+                   rin
+     sistency among switches when extracting features, Themis
+     performs a network-wide time synchronization during ini-
+     tialization.
+
+                       t
+          Recall that the sudden decrease in the number of packets
+     is observed both upon a failure and at the normal end of
+                                                                        windows is constructed as:
+
+
+
+
+                                                                                𝐹 =
+                                                                                    ⎡ 𝑆1 , … , 𝑆𝑤 , … , 𝑆𝑊
+                                                                                    ⎢ 𝐹 ,…,𝐹 ,…,𝐹
+                                                                                    ⎢ 1
+                                                                                    ⎢
+                                                                                                𝑤        𝑊
+                                                                                      𝑃1 , … , 𝑃𝑤 , … , 𝑃𝑊
+                                                                                    ⎢ 𝑅1 , … , 𝑅𝑤 , … , 𝑅𝑊
+                                                                                                             ⎤
+                                                                                                             ⎥
+                                                                                                             ⎥
+                                                                                                             ⎥,
+                                                                                                             ⎥
+                                                                                                                                  (3)
+     flow. Different from the normal end of flows, however, a                       ⎢ 𝐶1 , … , 𝐶𝑤 , … , 𝐶𝑊   ⎥
+                                                                                    ⎢                        ⎥
+
+      ep
+     failure also cause other changes in traffic pattern, such as
+     an increase in the number of TCP retransmitted packets,
+     the decrease of sending window, and longer packet arrival
+     intervals. As such, to distinguish failures from normal end
+     of flows, we add SYN and FIN packets related characteris-
+                                                                                    ⎣ 𝐺1 , … , 𝐺𝑤 , … , 𝐺𝑊   ⎦
+
+                                                                        where 𝑆𝑤 denotes the SYN_count in the 𝑤𝑡ℎ window, simi-
+                                                                        larly for 𝐹𝑤 , 𝑃𝑤 , 𝑅𝑤 , 𝐶𝑤 , and 𝐺𝑤 .
+                                                                            Source-destination level features. At a time window, a
+                                                                        monitor node collected traffic characteristics of all source-
+     tics in the flow-level and inner-topology source-destination
+
+Pr   level features. In particular, the following characteristics are
+     considered: SYN_count (denoted as 𝑆), FIN_count (denoted
+     as 𝐹 ), packet_count (denoted as 𝑃 ), ret_count (denoted as
+     𝑅), cwnd_mean (denoted as 𝐶), gap_max (denoted as 𝐺).
+                                                                        destination pairs by considering only big flow packets and
+                                                                        constructs a feature matrix as follows:
+
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                        Page 5 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+                                                                            5. Control Plane Failure Localization
+            ⎡ 𝑆 1,1 , … , 𝑆 1,𝑉 , … , 𝑆 𝑖,1 , … , 𝑆 𝑖,𝑗 , … , 𝑆 𝑖,𝑉 , … , 𝑆 𝑉 ,𝑉 ⎤ 5.1. Failure Locator
+
+
+     𝑇 =
+            ⎢ 𝐹 1,1 , … , 𝐹 1,𝑉 , … , 𝐹 𝑖,1 , … , 𝐹 𝑖,𝑗 , … , 𝐹 𝑖,𝑉 , … , 𝐹 𝑉 ,𝑉 ⎥
+            ⎢ 1,1
+            ⎢
+                                                                                 ⎥
+
+                                                                                                     iew
+                                                                                         Upon receiving a warning packet from a switch, the
+               𝑃 , … , 𝑃 1,𝑉 , … , 𝑃 𝑖,1 , … , 𝑃 𝑖,𝑗 , … , 𝑃 𝑖,𝑉 , … , 𝑃 𝑉 ,𝑉 ⎥ control plane first fetch the source-destination level features
+                                                                                   ,
+            ⎢ 𝑅1,1 , … , 𝑅1,𝑉 , … , 𝑅𝑖,1 , … , 𝑅𝑖,𝑗 , … , 𝑅𝑖,𝑉 , … , 𝑅𝑉 ,𝑉 ⎥ 𝑀 from all 𝑘 switches within the topology to form the inner-
+            ⎢ 𝐶 1,1 , … , 𝐶 1,𝑉 , … , 𝐶 𝑖,1 , … , 𝐶 𝑖,𝑗 , … , 𝐶 𝑖,𝑉 , … , 𝐶 𝑉 ,𝑉 ⎥ topology source-destination level feature matrix 𝑉 , which
+            ⎢ 1,1                                                                ⎥
+            ⎣ 𝐺 , … , 𝐺1,𝑉 , … , 𝐺𝑖,1 , … , 𝐺𝑖,𝑗 , … , 𝐺𝑖,𝑉 , … , 𝐺𝑉 ,𝑉 ⎦ will be fed into the Failure Locator.
+
+
+          where the superscript pair 𝑖, 𝑗 identifies the source-
+     destination pair from node 𝑖 to node 𝑗, and 𝑉 is the number
+     of topology nodes.
+          For a monitor, its source-destination level features over
+     𝑊 time windows can be obtained by concating the matrix
+                                                                             (4)
+
+
+                                                                                                         ed
+                                                                                         As discussed in Section 2, some link failures induce
+                                                                                     similar traffic change patterns and are difficult to distinguish
+                                                                                     correctly. So Failure Locator outputs the 𝑘 links with the
+                                                                                     highest probability as suspects, which form the Potential
+                                                                                     Failure Link Set (PFLS).
+                                                                                         Themis employs XGBoost [11], a tree-based classifica-
+                                                                                     tion model, due to the following reasons:
+
+
+
+
+                                                    tp
+     𝑇 in chronological order, i.e., 𝑀 = [𝑇1 , … , 𝑇𝑤 , … , 𝑇𝑊 ],
+     where the subscript 𝑤 denotes the 𝑤-th time window.                                 • Lightweight: Since the size of the XGBoost is much
+          The inner-topology source-destination level features 𝑉                            smaller and the computational cost is lower, we de-
+     of all monitors over 𝑊 time windows consists of 𝑀 of all                               ploy it online instead of deploying the heavyweight
+     monitors within the topology:                                                          DNN [22] model. As a tree-based algorithm, XG-
+
+              𝑉 = [𝑀1 , … , 𝑀𝑘 , … , 𝑀𝐾 ],
+                                                      ee
+     where the subscript 𝑘 implies the 𝑘-th monitor and 𝐾 is the
+                                                                             (5)
+                                                                                            Boost could be efficiently executed for failure local-
+                                                                                            ization in a negligible time (§7.5).
+                                                                                         • Better Performance: XGBoost have rich expressive-
+
+
+
+
+                                                        rr
+     number of monitors.                                                                    ness and high faithfulness because they can represent
+                                                                                            very complex policies [23]. The results in (§7.3) show
+     4.2. Big Flow Detector                                                                 that the XGBoost model outperforms other models
+          The Big Flow Detector filters out small flows to avoid                            such as SVM [24], Decision Tree [25] and Random
+
+
+
+                                                          ev
+     interference caused by the end of such flows during failure                            Forest [26].
+     detection. It takes a packet-level feature vector 𝑋, as given
+                                                                                         • Interpretable: Tree-Based model XGBoost has strong
+     in Equation. 2, as input and identifies whether a flow is big
+                                                                                            verifiability and robustness. Strong interpretability is
+     or small. If classification result indicates the packet belongs
+                                                                                            helpful for network administrators to understand.
+     to a big flow, it is then processed by the Feature Extractor to
+     update the inner-topology source-destination level features                     5.2. Active Detector
+     in the Ring Buffer.                                                                 Themis need to detect whether the links within the PFLS
+          The classifier used in the Big Flow Detector must sup-                     are faulty. The Active detector deployed in the controller
+
+                                       no
+     port line-speed processing of incoming traffic, which can
+     only be achieved by in-network computing on programmable
+     switches. While powerful classifiers such as neural networks
+     can offer high accuracy, their deployment on programmable
+     switches is infeasible due to limited operations supported by
+                                                                                     sends 𝑘 specially marked probe packets concurrently to 能针对完全
+                                                                                     detect suspect links. Each probe packet travels from the 故障吧，如
+                                                                                     controller through a potentially faulty link and finally back 探测包
+                                                                                     to the controller. If the controller does not receive a return
+                                                                                     packet, the link is determined to be a failure. The number
+                                                                                                                                                      这个检测只
+
+
+                                                                                                                                                      果没有返回
+
+
+
+
+     such switches. To realize in-network big flow detection with                    of probe packets is equal to the size of PFLS. Experiments
+
+
+                   rin
+     high accuracy, Themis employs the Mousika [12] frame-
+     work. In Mousika, a powerful but complex teacher model
+     (e.g., neural networks) generates soft labels which are more
+
+                       t
+     informative than hard labels. Then, a smaller student model,
+     i.e., the BDT, is trained using the soft labels rather than hard
+                                                                                     in (§7.4) prove that Themis requires very few probe packets
+                                                                                     and does not burden the network.
+
+                                                                                     6. Implementation
+     labels to achieve high performance. Finally, Mousika con-                       6.1. Control Plane
+     verts the BDT classification rules into ternary match table                         We use python (~1000𝐿𝑜𝐶) to implement the control
+
+
+      ep
+     entries for easy deployment on programmable switches.
+
+     4.3. Failure Detector
+          The Failure Detector takes the flow-level features 𝐹 col-
+     lected by the Feature Extractor in the past 𝑊 time windows,
+                                                                                     plane  of Themis. The controller consists of four modules:
+                                                                                     (1) Data pre-processing module: Data plane data is collected
+                                                                                     through GRPC [27] protocol and then processed into vectors.
+                                                                                     (2) Learning-based failure localization module which runs
+                                                                                     XGBoost implemented by scikit-learn [28]. (3) Flow table
+
+Pr   as given in Equation. 3, as input to identify whether a failure
+     has occurred or not. Similarly to the Big Flow Detector, we
+     also use Mouskia to realize in-network Failure Detector.
+     When the Failure Detector identifies a failure, it sends a
+     warning packet to the control plane.
+                                                                                     distributor module. The flow table distributor is responsible
+                                                                                     for issuing the flow table entries for activating the failure
+                                                                                     localization function, the decision tree rule generated by
+                                                                                     Mousika and flow table entries that guide probe packets
+                                                                                     through PFLS (potential failure link set).
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                Page 6 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+                Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+                                                                        Switch Data Plane (ASIC)
+                                   Packet-Level             Big Flow miss                     Flow-Level         Failure    miss
+
+
+
+
+                                                                                                                           iew
+                                                                             Calculate
+                  Ingress            Feature                Detection                           Feature         Detection           Forwarding     Egress
+                                                                              𝑭𝒍𝒐𝒘𝒊𝒅
+                                    Extractor                 Table                            Extractor          Table
+                                                                hit                                                  hit
+                        SRC Port     IP TOS   CWND                                          SYN      Ret
+                                                                              Topology-
+                        DST Port     IP TTL   TCP Offset    Calculate
+                                                                            Level Feature   FIN      Gap      Send warning packet       CPU Port
+                                                           𝑻𝒐𝒑𝒐𝒍𝒐𝒈𝒚𝒊𝒅
+                        Protocol     IP IHL   Length                          Extractor
+
+
+
+
+                                                                                                                               ed
+                                                                                            Packet   CWND
+
+
+
+                                                            Figure 3: Packet lifetime in P4 switch pipeline.
+
+
+
+       6.2. Data Plane                                                                          Warning Packets: Warning packets marked by warn_mark
+这个时间        We use P4 (~1000𝐿𝑜𝐶) to implement Themis on Intel                               will notify the control plane when a failure is detected.
+同步协议
+
+
+
+
+                                                                tp
+是不是可   Tofino [29] switches. The time synchronization protocol                                  Probe Packets: Probe packets are marked by probe_mark
+以用于我   used is NTP [30], which can achieve ms-level network-wide                            and used by Active Detector. The switch sends a packet-in
+我们的时                                         Binary
+延计算    clock synchronization.
+                          SYN    Ret
+                                            Feature           Binary
+                                                                                            or packet-out digest to the controller when receiving a probe
+                          FIN    Gap
+            In this section, we detail the implementation of Feature
+                                                             packet                         packet.
+                          Packet CWND         Ternary Match
+
+
+
+
+                                                                  ee
+       lifetime (§6.2.1), Feature Extractor (§6.2.3) and in-network
+       classifier (§6.2.4) on the data plane in Themis.                                     6.2.3. Feature Extractor
+                                                                                                Themis’s Feature Extractor is implemented on the reg-
+       6.2.1. A packet’s life in switch pipeline                                            ister in P4. We define an array for each feature. The width
+           In Figure 3, we depict in detail the Themis data plane                           of each register is set to the total number of bits in the fea-
+
+
+
+                                                                    rr
+       packet processing flow.                                                              ture. Ingress_global_timestamp defined in the P4 behavioral
+           First, we assign an ID to each switch. After the packet                          model marks the time when the packet arrives at the switch.
+       enters the ingress pipeline of the switch, it first gets the                         Themis uses it to identifies which time window the packet
+
+
+
+
+                                                                      ev
+       egress switch id based on the routing information and add                            falls in:
+       the packet header (§6.2.2) to the data packet.
+           Second, the packet-level features are extracted by the                                    𝑊𝑖𝑑 = 𝑖𝑛𝑔𝑟𝑒𝑠𝑠_𝑔𝑙𝑜𝑏𝑎𝑙_𝑡𝑖𝑚𝑒∕𝑊𝑙𝑒𝑛 %𝑊 .                       (6)
+       Feature Extractor, which are spliced into binary strings and
+       fed into the Big Flow Detector. If it hits, they are hashed                              Different types of features are hashed in different ways.
+       according to the packet header information < src_id, dst_id                              Src-Dst Level Features: The inner-topology source des-
+       > to extract the inner-topology source-destination level fea-                        tination level features are hashed by src_id and dst_id,
+       tures and update the registers.                                                      which can be found in the customized packet header. The
+                                                                                            inner-topology source-destination level features in the 𝑊𝑖𝑑
+
+                                                  no
+           Finally, the flow is hashed according to the five-tuple
+       and the flow-level features are extracted by the Feature
+       Extractor. The features are spliced into binary strings and
+       input into the Failure Detector. If no failure is detected, the
+       data packet enters the egress. If a failure occurs, warning
+                                                                                            window is indexed by:
+
+                                                                                                     𝑇 𝑜𝑝𝑜𝑙𝑜𝑔𝑦𝑖𝑑 = 𝑉 2 ⋅ 𝑊𝑖𝑑 + 𝑠𝑟𝑐_𝑖𝑑 ⋅ 𝑉 + 𝑑𝑠𝑡_𝑖𝑑.
+
+                                                                                                 Flow-Level Features: The flow-level features in the 𝑊𝑖𝑑
+                                                                                                                                                               (7)
+
+
+       digest will be generated to notify the control plane. The                            is indexed by:
+       digest transfer process first transfers the P4 register data to
+
+                      rin
+       the switch CPU via the PCI [31] protocol, and then reports
+       the data to the controller via the GRPC [27] protocol.
+
+
+                          t
+       6.2.2. Packet header
+           The Customized packet header information is as fol-
+                                                                                            𝐹 𝑙𝑜𝑤𝑖𝑑 =𝑊𝑖𝑑 ⋅ 𝑛𝑐𝑒𝑙𝑙 + ℎ𝑎𝑠ℎ(𝑠𝑜𝑢𝑟𝑐𝑒 𝑖𝑝, 𝑑𝑒𝑠𝑡𝑖𝑛𝑎𝑡𝑖𝑜𝑛 𝑖𝑝,
+                                                                                                           𝑠𝑜𝑢𝑟𝑐𝑒 𝑝𝑜𝑟𝑡, 𝑑𝑒𝑠𝑡𝑖𝑛𝑎𝑡𝑖𝑜𝑛 𝑝𝑜𝑟𝑡, 𝑝𝑟𝑜𝑡𝑜𝑐𝑜𝑙),
+
+                                                                                            where 𝑛𝑐𝑒𝑙𝑙 refers to the size of the register that records the
+                                                                                            characteristics of each time window. The hash function we
+                                                                                                                                                               (8)
+
+
+
+       lowed:                                                                               used is CRC32. However, due to the huge number of flows
+
+
+        ep             header packet_info_header {
+                           bit<16> src_id;
+                           bit<16> dst_id;
+                           bit<1> warn_mark;
+                                                                                            in the network [32], the value of the register is reset to zero
+                                                                                            after receiving the FIN packet of the flow to allow reuse of
+                                                                                            flow registers.
+                                                                                                Packet-Level Features: The packet-level features are
+                                                                                            consumed by the Big Flow Detector and do not need to
+
+
+Pr                         bit<1> probe_mark; }
+
+          Topology Information: src_id and dst_id mark the
+       packet’s ingress switch and egress switch in the topology.
+                                                                                            be stored in registers. All features in the feature set can be
+                                                                                            directly read from the packet header, except from the retrans-
+                                                                                            mission signal and the packet arrival interval. The packet
+                                                                                            arrival interval is defined as the arrival interval between
+                                                                                            the last and current packets. Identifying a retransmitted
+
+       Q.Li et al.: Preprint submitted to Elsevier                                                                                                    Page 7 of 14
+
+  This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     packet requires storing the TCP sequence numbers of all                Stage Allocation Solution. Different match-action op-
+     sent packets. Upon receiving a new packet, the switch checks       erations with data dependencies will interfere with each
+
+
+
+
+                                                                                                iew
+     whether the current sequence number has appeared before            other if they are assigned to the same stage. Therefore, the
+     to determine if it is a retransmitted packet. However, the         hardware switch allocates one stage to each match-action
+     overhead of recording all the sequence numbers is nontrivial.      operation, and only one register can be read or written in
+     Instead, we only record the sequence number of the most            one stage.
+     recent packets, because if a failure really occurs, the most           Register Merging. In order to reduce the number of
+     recent packets will definitely be lost and will be retransmitted   the stages occupied, we combine the registers. For example,
+     several times. Moreover, in this way, some random packet
+     losses caused by congestion will be filtered, which avoids
+     sending the misleading retransmission signal.
+
+     6.2.4. In-Network Classifier
+          The two in-network classifiers in Themis, i.e., the Big
+                                                                                                    ed
+                                                                        SYN_count (4 bits), FIN_count (4 bits), packet_count (8
+                                                                        bits), and ret_count (16 bits) can be combined into a 32-bit
+                                                                        register. In this way, one register can support multiple values.
+                                                                        Therefore, the optimized Themis takes up fewer stages and
+                                                                        hardware resources (§7.6).
+                                                                            Storage solution for extra long values. The length of
+     Flow Detector and the Failure Detector are both imple-             registers can only be 8, 16, and 32 bits. The 48-bit timestamp
+
+
+
+                                                   tp
+     mented using Mousika [12]. Through experiments, we find            of the data plane is stored using two (16-bit and 32-bit) regis-
+     that for the Big Flow Detector, using GRU [33] as a teacher        ters. When performing the timestamp subtraction operation
+     model leads to the least number of flow table entries while        to calculate the packet arrival interval, we operate on the
+     achieving the highest accuracy; for the Failure Detector,          high and low parts stored in the two registers respectively.
+
+
+
+                                                     ee
+     directly using binary decision trees without knowledge dis-
+     tillation can achieve highest accuracy and minimize the
+     number of flow table entries.                                      7. Evaluation
+          We optimize Mouskia to suit our scenarios: 1) The                 Our evaluation mainly focuses on the following points.
+
+
+
+
+                                                       rr
+     two in-network classifiers are two-category classifier. We
+     only record the P4 entries corresponding to big flow and              • Component Effectiveness. How is the performance 采用环形
+     failure, which reduces the number of P4 entries generated by            of Big Flow Detector and Failure Locator, and whether 的故障定
+                                                                                                                                      位方式，
+     Mouskia by half. 2) Mouskia concats all features into binary            the failure localization effect is improved after adding 相比于其
+
+
+
+
+                                                         ev
+                                                                                                                                      他类型的
+     features in one go for matching. However, since Themis’s                Big Flow Detector? (§7.2) Which machine learning 方法，故
+     features are stored in multiple subscripts of registers, recir-         methods can better mine complex traffic changes 障定位效
+                                                                                                                                      果是否有
+     culate operations have to be used. In Themis, we avoid the              between network nodes, and realize high-precision 提升
+     recirculate operation by register merging to reduce the in-             and fast failure localization? (§7.3)
+     network inference latency.
+                                                                           • Parameter Analysis. How to set the size and number
+                                                                             of time windows to achieve an appropriate trade-
+     6.3. Hardware-applicable Modification and
+                                                                             off between accuracy and failure localization time?           我们实验
+          Optimization
+
+                                       no
+         Although the design of Themis follows the P4 abstract
+     forwarding model and P4-16 Language Specification [34],
+     we cannot deploy the P4 code conforming to the P4 behav-
+     ioral model [35] directly to the hardware Tofino [29] switch
+     due to the special design hardware switch chip and resource
+                                                                             How to set the number of monitors to achieve an ap-
+                                                                             propriate trade-off between accuracy and bandwidth
+                                                                             overhead? (§7.4)
+                                                                           • Failure Localization Time. Can Themis locate fail-
+                                                                             ures quickly? This means whether it can locate and
+                                                                                                                                           需要解决
+                                                                                                                                           回答的问
+                                                                                                                                           题
+
+
+
+
+     constraints of the hardware switch. In Themis, we have                  recover quickly after failure, so as to avoid long-term
+
+
+                   rin
+     adapted the code to fit the hardware switch. We propose the
+     following optimizations to make the Themis model hardware
+     deployable and consume less resource.
+
+                       t
+         Operation Modification. The calculation of 𝑊 _𝑖𝑑,
+     𝐹 𝑙𝑜𝑤𝑖𝑑 , and 𝑇 𝑜𝑝𝑜𝑙𝑜𝑔𝑦𝑖𝑑 involves multiplication, division,
+                                                                             packet losses.(§7.5)
+                                                                           • Overhead. Compared with the other schemes, whether
+                                                                             does Themis consume less bandwidth, memory, P4
+                                                                             switch hardware resources, etc.?(§7.6)
+     and remainder operations. However, the P4 architecture only
+     allows multiplication by a power of two, which is achieved         7.1. Experimental Setup
+
+      ep
+     through bit shifting. The number of topology nodes is not
+     necessarily a power of two. As a workaround, we compute
+     the mapping of <𝑊 _𝑖𝑑, 𝑠𝑟𝑐_𝑖𝑑, 𝑑𝑠𝑡_𝑖𝑑> to 𝑇 𝑜𝑝𝑜𝑙𝑜𝑔𝑦𝑖𝑑 in
+     advance through the control plane and send it down through
+     the flow tables. We set the 𝑊𝑙𝑒𝑛 and 𝑛𝑐𝑒𝑙𝑙 to the power of
+                                                                            We conduct experiments in both software and hardware
+                                                                        environments. The software one supports diverse topology
+                                                                        settings to verify the efficiency of Themis. The hardware
+                                                                        one demonstrates the deployment feasibility and the real
+                                                                        throughput & latency of Themis on the programmable P4
+
+Pr   two to accommodate the calculation of 𝑊𝑖𝑑 and 𝐹 𝑙𝑜𝑤𝑖𝑑 . P4
+     hardware does not support division and remainder opera-
+     tions, so we use shift operation >> instead of division and
+     bit AND operation & instead of remainder operation.
+                                                                        devices.
+                                                                            Simulation Environment: Mininet [36] can support
+                                                                        diverse data-plane network topologies for comprehensive
+                                                                        experiments. We build the software experiment platform
+                                                                        combining Mininet and Ryu [37] controller.
+                                                                                                                                           实验环境的
+                                                                                                                                           写法
+
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                          Page 8 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+               Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+      Table 3                                                                    1.0                                  1.0
+      In-network classifier performance.
+                                                                                 0.9                                  0.9
+        In-Network Classifier
+         Big Flow Detector
+          Failure Detector
+
+
+      Table 4
+                                 P4 entries
+                                   1216
+                                     4
+                                                 Acc/Pre/Rec/F1
+                                               0.92/0.89/0.91/0.90
+                                                 0.97/1/0.94/0.97
+                                                                          Accuracy
+                                                                                 0.8
+                                                                                          ws=2ms
+                                                                                          ws=4ms
+                                                                                          ws=8ms
+                                                                                          ws=16ms
+                                                                                 0.7 1 2 3 4 5 6 7 8 9 10
+                                                                                         Window Number
+                                                                                                      iew      Accuracy
+                                                                                                                      0.8
+                                                                                                                                          wn=2
+                                                                                                                                          wn=4
+                                                                                                                                          wn=6
+                                                                                                                                          wn=8
+                                                                                                                      0.70 2 4 6 8 10 12 14 16
+                                                                                                                             Window Size(ms)
+
+
+
+
+                                                                                                          ed
+      Comparison of failure localization performance before and after            (a) Sanren Window Number                 (b) Sanren Window Size
+      filtering out small flows.(BFD: Big Flow Detector)
+                                                                                 1.0                                  1.0
+                  BFD                 Acc/Pre/Rec/F1                             0.8                                  0.8
+
+                                                                          Accuracy                             Accuracy
+                  Without BFD       0.77/0.82/0.77/0.77                          0.6                ws=2ms            0.6                  wn=2
+                  Add BFD           0.97/0.98/0.97/0.97                          0.4                ws=4ms            0.4                  wn=4
+                                                                                                    ws=8ms                                 wn=6
+                                                                                 0.2                ws=16ms           0.2                  wn=8
+
+
+
+
+                                                    tp
+实验拓        Dataset: We select three topologies Sanren (7 nodes, 7                      1 2 3 4 5 6 7 8 9 10               0 2 4 6 8 10 12 14 16
+扑以及
+                                                                                           Window Number                      Window Size(ms)
+实验流
+      links), Amres (24 nodes, 23 links) and Carnet (44 nodes, 43
+                                                                                 (c) Amres Window Number                  (d) Amres Window Size
+量的阐   links) from topology zoo [38] for our experiments. In each
+述比表
+达     experiment setting, we use iperf to generate flows that fit the            1.0                                  1.0
+
+
+
+
+                                                      ee
+      Poisson Pareto burst process (PPBP) [39] model. We then                    0.8                                  0.8
+      randomly choose a link to cut and collect traffic character-
+                                                                          Accuracy                             Accuracy
+                                                                                 0.6                                  0.6                  wn=2
+      istics before and after the failure to construct a dataset. We                                 ws=2ms           0.4                  wn=4
+                                                                                 0.4                 ws=4ms                                wn=6
+      perform 1600 (Sanren), 500 (Amres) and 440 (Carnet) times                                      ws=8ms           0.2
+                                                                                 0.2                 ws=16ms                               wn=8
+      of simulation on the three topologies respectively. Finally,
+
+
+
+                                                        rr
+                                                                                       1 2 3 4 5 6 7 8 9 10               0 2 4 6 8 10 12 14 16
+      we divide the data into training and test sets according to 7:3,                     Window Number                      Window Size(ms)
+      and use the machine learning model for training and testing.               (e) Carnet Window Number                 (f) Carnet Window Size
+      Testbed: We build a real testbed with 5 Intel Tofino switches
+
+
+
+
+                                                          ev
+      to test Themis’s hardware overhead and failure localization        Figure 4: Effects of time window number and time window
+      latency. We install the P4 program on the hardware switches        size.
+      (EdgeCore wedge 100BF-65X) and compare the overhead
+      of Themis with other failure localization schemes. Here we
+      use a traffic generator (KEYSIGHT XGS12-SDL) for high-             7.4. Parameter Analysis
+      speed traffic simulation (e.g., 40Gbps and 100Gbps).                   In this subsection, we analyze the impacts of different
+                                                                         parameter settings. Number and Size of Time Windows.
+      7.2. In-Network Classifier                                         We set the time window size from 1ms to 16ms and the
+
+
+                                        no
+           We experimentally test the performance of the in-network
+      classifier of Themis. Table 3 shows that the Big Flow
+      Detector can achieve 92% accuracy and Failure Detector
+      can achieve 97% accuracy. Only 1216 and 4 P4 entries are
+      consumed. We explore the effect of the Big Flow Detector
+                                                                         number of time windows from 1 to 10 to explore the impact
+                                                                         of time window parameters on performance. Three 8ms
+                                                                         time windows on Sanren can achieve the 95.6% accuracy,
+                                                                         four 4ms time windows on Amres can achieve the 98.8%
+                                                                         accuracy and five 8ms time windows on Carnet can achieve
+      on failure localization on a 3-node linear topology. Table 4       the 96.1% accuracy. Figure 4 shows more and larger time
+      shows that the accuracy has increased from 78% to 98% after        windows do not bring significant performance gains but in-
+
+                    rin
+      filtering out small flows.
+
+
+
+                        t
+      7.3. Classifier Comparison
+          We compare the performance of different learning-based
+      classifiers, including SVM [24], DNN [22], Decision Tree
+                                                                         crease failure localization time latency and feature extraction
+                                                                         overhead, since the symptoms observed in a short time after
+                                                                         the failure occurrence are sufficient.
+                                                                             Number of Monitors and PFLS Size. We set the num-
+                                                                         ber of monitors from 1 to node number, the PFLS size
+      [25], Random Forest [26], and XGBoost [11]. We employ              from 1 to link number to explore its impact on performance.
+
+
+       ep
+      the full deployment where each switch is a monitor. The size
+      and number of time windows are experimentally optimized
+      on different topologies in (§7.4). In order to achieve fast and
+      accurate failure localization, Themis employs the XGBoost
+      model with the highest accuracy and lowest inference time.
+                                                                         In the experiments on the number of monitors, we set the
+                                                                         PFLS size to 1. Figure 5(a), 5(c) and 5(e) shows 3, 5, 10
+                                                                         monitors can achieve the optimal performance on Sanren,
+                                                                         Amres, Carnet respectively. The PFLS size of 3, 2, 10 can
+                                                                         achieve the accuracy of 99.25%, 98.4%, 98.6% on Sanren,
+
+
+Pr    XGBoost outputs the top 1 link (PFLS size is 1). The results
+      in Table 5 show that XGBoost achieves the optimal perfor-
+      mance on all the three topologies, with 94.6% accuracy and
+      3ms latency on the Sanren, 97.2% accuracy and 4ms latency
+      on Amres, 96.1% accuracy and 8ms latency on Carnet.
+                                                                         Amres, Carnet topology respectively. More monitors or a
+                                                                         larger PFLS size can enable a 100% failure localization
+                                                                         accuracy.
+
+
+
+      Q.Li et al.: Preprint submitted to Elsevier                                                                                       Page 9 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+                    Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     Table 5
+     Performance comparison of machine learning algorithm candidates.
+
+     Algorithm
+       SVM
+       DNN
+        DT
+                             Sanren
+                 Acc/Pre/Rec/F1/Dr/Tt(s)/Pt(s)
+                                                                 Amres
+                                                     Acc/Pre/Rec/F1/Dr/Tt(s)/Pt(s)
+                                                                                                     Carnet
+                                                                                         Acc/Pre/Rec/F1/Dr/Tt(s)/Pt(s)
+              0.72/0.73/0.72/0.72/0.96/155.5/0.04 0.74/0.75/0.74/0.74/0.96/69.3/0.09 0.57/0.78/0.54/0.64/0.67/2329.1/2.13
+              0.77/0.79/0.78/0.78/0.95/228.9/0.05 0.78/0.90/0.78/0.84/0.96/337.9/0.08 0.80/0.90/0.79/0.85/0.87/3212.9/1.28
+               0.84/0.85/0.84/0.84/0.97/0.6/0.008 0.83/0.85/0.83/0.83/0.97/11.5/0.005 0.83/0.85/0.83/0.83/0.97/456.3/0.005
+                                                                                                                                        iew
+                                                                                                                                            ed
+        RF     0.91/0.92/0.91/0.91/0.98/0.4/0.005 0.90/0.90/0.90/0.90/0.99/2.4/0.009 0.88/0.87/0.94/0.90/0.99/1231.4/0.09
+      XGBoost 0.95/0.96/0.96/0.96/0.99/66.9/0.003 0.97/0.97/0.97/0.97/0.99/175.3/0.004 0.96/0.95/0.97/0.96/1/1940.7/0.008
+           * Acc: Accuracy, Pre: Precision, Rec: Recall, F1: F1-Score, Dr: Failure Detection Rate, Tt: Train time, Pt: Prediction time, DT:Decision
+           Tree, RF:Random Forest
+
+
+                                                                                                         Switch5
+
+           1.0                                       1.00
+                                                                                                                                                         5% 0.7ms                               这个可以作为
+                                                                                                                                       7% 1ms
+           0.8                                                                                                                                                                                  我们一个动机
+
+
+
+
+                                                                  tp
+           0.6                                       0.95
+                                              Accuracy
+                             Accuracy                                                                                                                                                           ，如果需要上
+      Metric
+                                                                                         Switch3                             Switch4
+                             Precision                                                                                                                                                          传传到控制面
+           0.4               Recall                  0.90                   Monitor=1
+                                                                                                                                         14% 2ms
+                                                                                                                                                                                                进行一个分析
+           0.2               F1-Score                                       Monitor=2     Switch1                            Switch2
+                                                                                                                                        18% 2.5ms               Failure detection time          ，就需要消耗
+                             Detection Rate                                 Monitor=3                                                                           Feature collection delay        这些额外的一
+                                                     0.85                                                                                          56% 8ms      Data reporting time             个时间，我们
+                  1 2 3 4 5 6 7                             1 5     10 15 20 25
+
+
+
+
+                                                                    ee
+                                                                                                                                                                Failure range localization time 完全由数据面
+                     Monitor Number                                Range Size                                                                                   Active detection time
+                                                                                                    Server1        Server2
+                                                                                                                                                                                                完成故障定位
+           (a) Sanren Monitor Number                       (b) Sanren PFLS Size                                                                                                                 分析的时间开
+                                                                                                     (a) Testbed                             (b) Failure Localization Latency                   销肯定更小
+           1.0                                       1.0
+                                                                                                     Figure 6: Testbed and failure localization latency.
+
+
+
+
+                                                                      rr
+                                                     0.8
+           0.9
+                                              Accuracy
+                             Accuracy
+                                                     0.6
+      Metric
+           0.8
+                             Precision
+                             Recall                  0.4                    Monitor=1
+                             F1-Score                                       Monitor=2    active precise localization latency is the response time of
+           0.7               Detection Rate          0.2                    Monitor=3    probe packets. Figure 6(b) shows that the failure localization
+
+
+
+                                                                        ev
+                  1 5 10 15 20 25                          1 2 3 4 5 6 7                 latency is about 14.2ms. The total time consumed by the data
+                     Monitor Number                            PFLS Size
+                                                                                         reporting, the failure area inference, and the active precise
+               (c) Amres Monitor Number                    (d) Amres PFLS Size
+                                                                                         localization is about 5.5ms, the failure occurrence detection
+           1.0                                       1.0                                 latency is negligible. The feature collection latency accounts
+                                                                                         for the most time, that is 8ms. Therefore, the total time for
+           0.8                                       0.8                                 failure localization depends on the size and number of time
+                                              Accuracy
+                           Accuracy
+      Metric
+           0.6             Precision
+                                                     0.6                                 windows for feature collection.
+                           Recall                                         Monitor=1                                                                 带宽开销：数据面向控制面上传数据损耗的开
+           0.4             F1-Score
+                           Detection Rate
+           0.2 1 5 10 15 20 25 30 35 40 45
+                       Monitor Number
+               (e) Carnet Monitor Number
+                                              no     0.4
+                                                                          Monitor=5
+                                                                          Monitor=10
+                                                           1 5 10 15 20 25 30 35 40 45
+                                                                   PFLS Size
+                                                           (f) Carnet PFLS Size
+
+               Figure 5: Effects of monitor number and PFLS size.
+                                                                                         7.6. Resource Overhead
+                                                                                              Bandwidth Overhead: We compare Themis’s band-
+                                                                                         width overhead with NetSight [16], LossRadar [8], and
+                                                                                         SyNDB [17] by sending the stored data from the data plane
+                                                                                         to the control plane. Everflow [6] and NetSight capture
+                                                                                                                                                    销，这部分如果我们有也可以实验一下，证明
+                                                                                                                                                    我们这一个部分的优越性
+
+
+
+
+                                                                                         all packets on all switches and send them to the central
+
+
+                         rin
+     7.5. Failure Localization Latency
+         We evaluate the failure localization latency in our testbed
+
+                             t
+     (Figure 6(a)) with four 4ms time windows and five monitors.
+     We disconnect one link at a time to simulate a failure.
+                                                                                         controller for analysis. Everflow mirrors raw packets, while
+                                                                                         NetSight introduces compression to reduce the overhead.
+                                                                                         We compare Themis with NetSight with the optimal com-
+                                                                                         pression, i.e., 10 Bytes per packet. LossRadar uses bloom
+                                                                                         filters to store the traffic digest on each switch port and
+     The failure localization latency of Themis includes 1) the                          then sends it to the controller to calculate the packet loss,
+                                                                                         where the traffic digest has a size of 17 Bytes. When a
+
+       ep
+     failure occurrence detection latency, 2) the feature collection
+     latency, 3) the data reporting latency, 4) the failure area infer-
+     ence latency, and 5) the active precise localization latency.
+         The occurrence detection latency is the in-network Fail-
+     ure Detector detection time. The feature collection time
+                                                                                         trigger occurs, SyNDB sends the p-record to the controller,
+                                                                                         the size of the p-record is 16bytes. We evaluate the band-
+                                                                                         width overhead with different failure frequencies from 1
+                                                                                         to 1000 times per hour, with two loss rates of 0.1% and
+                                                                                         1% and two traffic volumes of 40Gbps and 100Gbps. We
+     latency is half of the total feature collection time, as we
+
+Pr   collect features for the same duration before and after the
+     failure. The data reporting time is the data transfer time
+     from the data plane to the control plane. The failure area
+     inference latency is the Failure Locator inference time. The
+                                                                                         show the percentage of Themis bandwidth usage to that of
+                                                                                         NetSight, LossRadar and SyNDB in Figure 7. The result
+                                                                                         shows that compared with SyNDB, Themis saves 73.65% of
+                                                                                         the bandwidth usage; compared with Netsight, Themis saves
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                                                     Page 10 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+                              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     Table 6     如果可以我觉得需要补一个硬件开销的实验说明实验的真实开销                                                                        4000                                                      1
+                                                                                                                             LossRadar     ThemisOpt                                    LossRadar              ThemisOpt
+                                                                                                                     3500    Themis        Switch                                       Themis                 Switch
+
+
+
+
+                                                                                                    Packet Latency (ns)
+     Hardware resource consumption of ThemisOpt compared with
+
+
+
+                                                                                                                                                       Packet Loss Rate (%)
+                                                                                                                     3000 2877
+
+
+
+
+                                                                                                                                               iew
+     the LossRadar and Themis.                                                                                                         2655                                                            0.654
+                                                                                                                     2500
+                                                                                                                                                                                    0.524
+     Resource                                              LossRadar          Themis    ThemisOpt                    2000                                                     0.5
+                                                                                                                     1500 1320            1372
+     Stage                                                 15                 15        12                           1000       667567       837732
+     Exact Match Input Xbar                                1.77%              1.24%     1.17%                         500                                                10 3          10 310 310 3       10 310 310 3
+     Hash Bit                                              3.86%              1.88%     1.19%                           0 40Gbps        100Gbps                             0          40Gbps            100Gbps
+     Meter ALU
+     SRAM
+     TCAM
+     Ternary Match Input Xbar
+     VLIW Instruction
+                                                           5.21%
+                                                           2.92%
+                                                           0.35%
+                                                           0.41%
+                                                           2.73%
+                                                                              7.29%
+                                                                              1.48%
+                                                                              0.52%
+                                                                              0.88%
+                                                                              1.76%
+                                                                                        3.65%
+                                                                                        0.83%
+                                                                                        0.26%
+                                                                                        0.41%
+                                                                                        1.56%
+                                                                                                    Figure 8: The packet latency and loss rate of the switch after
+                                                                                                    loading the P4 program under traffic speeds of 40Gbps and
+                                                                                                    100Gbps.
+                                                                                                                          (a) Packet Latency
+
+
+
+                                                                                                                                                   ed                                  (b) Loss Rate
+
+
+
+
+                                                                               tp
+     99.85% and 99.94% of the bandwidth usage, for 40Gbps and                                       8. Related Work
+     100Gbps respectively; compared with LossRadar, Themis
+     saves 9.41%, 90.94%, 63.76% and 96.38% of the bandwidth                                        8.1. Active Detection
+     usage under 40Gbps/100Gbps traffic rate and 0.1%/1% loss                                            Trace-Based and Graph Algorithm Methods [14, 40,
+     rate.                                                                                          6, 2, 4, 41, 5, 42] use path information and employ graph
+
+
+
+                                                                                 ee
+                                                                                                    algorithm to discover the failure location. [14] needs to
+                          100                                                                       exploit load balance information, however, such information
+                                        Themis/LossRadar(0.1% loss 40Gbps)
+                                                                                                    is less available in irregular topologies. Everflow [6] needs
+
+
+
+         Bandwidth Ratio(%)
+                                        Themis/LossRadar(1% loss 40Gbps)
+                              75        Themis/LossRadar(0.1% loss 100Gbps)
+                                        Themis/LossRadar(1% loss 100Gbps)                           to mirror a large number of packets to the server, which is
+
+
+
+
+                                                                                   rr
+                              50        Themis/NetSight(40Gbps)                                     less scalable. PingMesh [2] covers the entire topology by
+                                        Themis/NetSight(100Gbps)
+                                        Themis/SyNDB                                                periodic probes to narrow down the failure area, but cannot
+                              25
+                                                                                                    locate it accurately, the time between probes for PingMesh
+                               0                                                                    [2] is currently 5 minutes. NetSonar [40], deTector [4], Net-
+
+
+
+                                                                                     ev
+                                    1                10                100             1000         Norad [41] use agents for end-to-end path probing, however,
+                                                          Failures/hour
+                                                                                                    ICMP packets put a lot of pressure on the switch’s CPU.
+                                   Figure 7: Bandwidth usage comparison.                            NetBouncer [5] needs to send a large number of packets
+                                                                                                    to obtain the link packet loss rate, which consumes a lot
+                                                                                                    of network bandwidth, and its use of ip-in-ip technology is
+          Hardware Performance: We compare the hardware                                             not supported by all networks. xShot [42] needs to reduce
+     performance of ThemisOpt (after the hardware optimiza-                                         the number of probes by solving the integer programming
+     tion), Themis, LossRadar, and the switch baseline (switch                                      problem, which is more complex and time consuming.
+
+                                                              no
+     with forwarding function only) by several metrics: 1) Packet
+     latency, i.e., packet processing delay of the switch after
+     loading the program and 2) Packet loss, i.e., the packet loss
+     rate of the switch under a high-speed traffic (e.g., 40Gbps or
+     100Gbps). As shown in Figure 8(a), the packet processing
+                                                                                                         Network Tomography Methods [43, 44, 45, 46, 47, 48,
+                                                                                                    13, 49, 50, 51, 52, 53, 54, 55, 56, 57, 18] obtain end-to-
+                                                                                                    end information through active probing and then perform
+                                                                                                    failure localization by solving a system of equations or a
+                                                                                                    bayesian network. Such methods generally require probe
+     of LossRadar and Themis are slower than ThemisOpt. For                                         packets injection.
+
+
+                                        rin
+     instance, at the traffic speed of 100Gbps, LossRadar spends
+     2655ns per packet, but ThemisOpt spends 837ns (1818ns
+     faster). ThemisOpt adds only 105ns of latency compared
+
+
+                                            t
+     with the switch baseline. As shown in Figure 8(b), at the
+     traffic rates of 40Gbps and 100Gbps, the packet loss rates
+                                                                                                    8.2. Passive Detection
+                                                                                                        Learning-Based Methods [58, 59, 60, 61, 62] apply
+                                                                                                    machine learning methods for failure localization. [58] uses
+                                                                                                    decision tree for failure localization, it requires server map-
+     of ThemisOpt, Themis, and switch baseline are always zero,                                     pings and utilizes path information which is time consum-
+     while lossradar causes 0.524% and 0.654% packet loss rates                                     ing. [62] uses the gradient boost decision tree for failure
+
+      ep
+     respectively.
+          Hardware Resources: Table 6 shows the partial re-
+     source utilization of LossRadar, Themis and ThemisOpt
+     on the P4 switch. ThemisOpt consumes fewer hardware
+     resources than LossRadar and Themis, which shows that our
+                                                                                                    localization, however it needs to send data to the controller
+                                                                                                    periodically, which increases the pressure and bandwidth
+                                                                                                    overhead of the controller. The scenarios in [59, 60, 61]
+                                                                                                    are different from Themis, [59] is applied to home network
+                                                                                                    scenario. [60] uses decision trees to identify the cause of the
+
+Pr   hardware optimization is effective. We also test the CPU
+     utilization of the controller, which is only 7.1%.
+                                                                                                    failures in data centers, but cannot locate the culprit device
+                                                                                                    of the failure. [61] is applied to IoT device failure detection.
+
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                                                                                      Page 11 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+              Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+         Switch-Based Methods [63, 64, 19, 8, 65, 66] de-               References
+     ploy programs on the switch to collect data plane informa-          [1] A. Singh, J. Ong, A. Agarwal, G. Anderson, A. Armistead, R. Bannon,
+
+
+
+
+                                                                                                     iew
+     tion for failure localization. NetPilot [63] requires SNMP,             S. Boving, G. Desai, B. Felderman, P. Germano, et al., Jupiter
+     swicth port counters, syslogs and other information, which              rising: A decade of clos topologies and centralized control in google’s
+     is more complex, time consuming and not available in all                datacenter network, ACM SIGCOMM Computer Communication
+     networks. FlowRadar [19] and Drift-bottle [66] maintain                 Review (CCR) 45 (2015) 183–197.
+                                                                         [2] C. Guo, L. Yuan, D. Xiang, Y. Dang, R. Huang, D. Maltz, Z. Liu,
+     per-flow counts and locates failures by comparing per-hop
+                                                                             V. Wang, B. Pang, H. Chen, et al., Pingmesh: A large-scale system
+     counts, which is more overhead in a data center. LossRadar
+
+
+                                                                                                         ed
+                                                                             for data center network latency measurement and analysis, in:
+     [8] uses bloom filters to calculate packet counts and packet            Proceedings of the ACM SIGCOMM 2015 Conference, 2015, pp.
+     loss counts, but requires deployment on every port and                  139–152.
+     consumes more switch pipelines and hardware resources.              [3] P. Gill, N. Jain, N. Nagappan, Understanding network failures in data
+                                                                             centers: measurement, analysis, and implications, in: Proceedings of
+         Host-Based Methods [10, 67, 15, 68] deploy programs
+                                                                             the ACM SIGCOMM 2011 Conference, 2011, pp. 350–361.
+     on the end hosts for failure localization. However, it is diffi-    [4] Y. Peng, J. Yang, C. Wu, C. Guo, C. Hu, Z. Li, detector: a topology-
+     cult to modify the hosts in a general network. [10, 68] exploit         aware monitoring system for data center networks, in: Proceedings of
+     the symmetry of the data center topology by assuming that               the 2017 USENIX ATC Conference, 2017, pp. 55–68.
+
+
+
+
+                                                   tp
+     hosts are equally affected by failures under the same pod           [5] C. Tan, Z. Jin, C. Guo, T. Zhang, H. Wu, K. Deng, D. Bi, D. Xiang,
+                                                                             Netbouncer: Active device and link failure localization in data center
+     in the data center, but most of the time the assumptions do
+                                                                             networks, in: Proceedings of the 2019 USENIX NSDI Conference,
+     not hold and the scheme cannot be adapted to the asymmet-               2019, pp. 599–614.
+     ric topology. [67] determines whether the failure arises on         [6] Y. Zhu, N. Kang, J. Cao, A. Greenberg, G. Lu, R. Mahajan, D. Maltz,
+
+
+
+
+                                                     ee
+     the sender side, in the network or on the receiver side by              L. Yuan, M. Zhang, B. Y. Zhao, et al., Packet-level telemetry in large
+     inferring TCP metrics, but it is not possible to locate the             datacenter networks, in: Proceedings of the 2015 ACM SIGCOMM
+                                                                             Conference, 2015, pp. 479–491.
+     faulty link or node. [15] monitors retransmitted packets at the
+                                                                         [7] Y. Zhou, C. Sun, H. H. Liu, R. Miao, S. Bai, B. Li, Z. Zheng, L. Zhu,
+     host side, but need path information from SLB and further               Z. Shen, Y. Xi, et al., Flow event telemetry on programmable data
+
+
+
+
+                                                       rr
+     traceroute.                                                             plane, in: Proceedings of the 2020 ACM SIGCOMM Conference,
+         Network Debugging Tools [69, 70, 71, 72, 73, 74,                    2020, pp. 76–89.
+     17] use packet history information for troubleshooting and          [8] Y. Li, R. Miao, C. Kim, M. Yu, Lossradar: Fast detection of lost
+                                                                             packets in data center networks, in: Proceedings of the 2016 CoNEXT
+     debugging to assist network administrators in discovering
+
+
+
+                                                         ev
+                                                                             Conference, 2016, pp. 481–495.
+     network failures. On the one hand, it cannot do intelligent         [9] C. Miao, M. Chen, A. Gupta, Z. Meng, L. Ye, J. Xiao, J. Chen,
+     fault location, on the other hand, it is not lightweight enough         Z. He, X. Luo, J. Wang, et al., Detecting ephemeral optical events
+     because it collects packet-level information. [69, 70, 71, 72]          with {OpTel}, in: 19th USENIX Symposium on Networked Systems
+     require modification of the software stack. PathDump [73]               Design and Implementation (NSDI), 2022, pp. 339–353.
+                                                                        [10] A. Roy, H. Zeng, J. Bagga, A. C. Snoeren, Passive realtime datacenter
+     and SwitchPointer’s [74] fault triggers are only host-based.            fault detection and localization, in: Proceedings of the 2017 USENIX
+     SyNDB [17] needs human intervention to make trigger rules.              NSDI Conference, 2017, pp. 595–612.
+                                                                        [11] H. Chen, H. Zhang, S. Si, Y. Li, D. Boning, C.-J. Hsieh, Robustness
+
+     9. Conclusion
+                                       no
+         The high frequency and serious consequences of failures
+     in the modern networks makes failure localization systems
+     essential. However, existing tools have some drawbacks
+     such as high overhead, long failure localization time, and
+                                                                             verification of tree-based models, arXiv preprint arXiv:1906.03849
+                                                                             (2019).
+                                                                        [12] G. Xie, Q. Li, Y. Dong, G. Dua, Y. Jiang, J. Duan, Mousika:
+                                                                             Enable general in-network intelligence in programmable switches by
+                                                                             knowledge distillation, in: Proceedings of the 2022 IEEE INFOCOM
+                                                                             Conference, 2022, pp. 1–10.
+                                                                        [13] A. Dhamdhere, R. Teixeira, C. Dovrolis, C. Diot, Netdiagnoser:
+     dependence on regular topology information. We propose                  Troubleshooting network unreachabilities using end-to-end probes
+
+
+
+                   rin
+     Themis, a flexible, lightweight, learning-based, yet precise
+     and fast failure localization system for general networks.
+     Experiments have demonstrated that Themis can achieve
+
+                       t
+     millisecond-level high accuracy failure localization, while
+     saving a lot of bandwidth and hardware resources.
+                                                                             and routing data, in: Proceedings of the 2007 CoNEXT conference,
+                                                                             2007, pp. 224–235.
+                                                                        [14] H. Herodotou, B. Ding, S. Balakrishnan, G. Outhred, P. Fitter, Scal-
+                                                                             able near real-time failure localization of data center networks, in:
+                                                                             Proceedings of the ACM SIGKDD 2014 Conference, 2014, pp. 1689–
+                                                                             1698.
+                                                                        [15] B. Arzani, S. Ciraci, L. Chamon, Y. Zhu, H. H. Liu, J. Padhye, B. T.
+                                                                             Loo, G. Outhred, 007: Democratically finding the cause of packet
+
+
+
+      ep
+     Acknowledgment
+         This work is supported by the National Key Research and
+     Development Program of China under grant No. 2022YFB31
+     05000, the National Natural Science Foundation of China
+     under grant No. 61972189, the Major Key Project of PCL
+                                                                             drops, in: Proceedings of the 2018 USENIX NSDI Conference, 2018,
+                                                                             pp. 419–435.
+                                                                        [16] N. Handigol, B. Heller, V. Jeyakumar, D. Mazières, N. McKeown,
+                                                                             I know what your packet did last hop: Using packet histories to
+                                                                             troubleshoot networks, in: Proceedings of the 2014 USENIX NSDI
+                                                                             Conference, 2014, pp. 71–85.
+
+
+Pr   under grant No. PCL2023AS5-1, and the Shenzhen Key Lab
+     of Software Defined Networking under grant No. ZDSYS201
+     40509172959989.
+                                                                        [17] P. G. Kannan, N. Budhdev, R. Joshi, M. C. Chan, Debugging transient
+                                                                             faults in data centers using synchronized network-wide packet histo-
+                                                                             ries., in: Proceedings of the 2021 USENIX NSDI Conference, 2021,
+                                                                             pp. 253–268.
+                                                                        [18] V. Arrigoni, N. Bartolini, A. Massini, F. Trombetti, Failure localiza-
+                                                                             tion through progressive network tomography, in: Proceedings of the
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                  Page 12 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+                Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+          2021 IEEE INFOCOM Conference, 2021, pp. 99–108.                                and Secure Computing (TDSC) 7 (2009) 396–409.
+     [19] Y. Li, R. Miao, C. Kim, M. Yu, Flowradar: A better netflow for data       [46] S. Kandula, D. Katabi, J.-P. Vasseur, Shrink: A tool for failure diag-
+          centers, in: Proceedings of the 2016 USENIX NSDI Conference,                   nosis in ip networks, in: Proceedings of the 2005 ACM SIGCOMM
+          2016, pp. 311–324.
+     [20] V. Paxson, M. Allman, H. Chu, Jerry, M. Sargent, Computing tcp’s
+          retransmission timer, RFC 6298 (2011).
+     [21] S. Hougardy, The floyd–warshall algorithm on graphs with negative
+          cycles, Information Processing Letters (IPL) 110 (2010) 279–281.
+     [22] A. Canziani, A. Paszke, E. Culurciello,         An analysis of deep
+                                                                                                              iew
+                                                                                         workshop on Mining network data, 2005, pp. 173–178.
+                                                                                    [47] Y. Zhao, Y. Chen, D. Bindel, Towards unbiased end-to-end network
+                                                                                         diagnosis, ACM SIGCOMM Computer Communication Review
+                                                                                         (CCR) 36 (2006) 219–230.
+                                                                                    [48] H. H. Song, L. Qiu, Y. Zhang, Netquest: A flexible framework for
+                                                                                         large-scale network measurement, ACM SIGMETRICS Performance
+          neural network models for practical applications, arXiv preprint
+          arXiv:1605.07678 (2016).
+     [23] H. Blockeel, Top-down induction of first order logical decision trees,
+          AI Commun. 12 (1999) 119–120.
+     [24] C.-C. Chang, C.-J. Lin, Libsvm: a library for support vector machines,
+          ACM Transactions on Intelligent Systems and Technology (TIST) 2
+          (2011) 1–27.
+                                                                                                                  ed
+                                                                                         Evaluation Review (PER) 34 (2006) 121–132.
+                                                                                    [49] H. X. Nguyen, P. Thiran, The boolean solution to the congested ip
+                                                                                         link location problem: Theory and practice, in: Proceedings of the
+                                                                                         2007 IEEE INFOCOM Conference, 2007, pp. 2117–2125.
+                                                                                    [50] R. R. Kompella, J. Yates, A. Greenberg, A. C. Snoeren, Detection
+                                                                                         and localization of network black holes, in: Proceedings of the 2007
+                                                                                         IEEE INFOCOM Conference, 2007, pp. 2180–2188.
+     [25] W.-Y. Loh, Classification and regression trees, Wiley interdisciplinary   [51] H. X. Nguyen, P. Thiran, Network loss inference with second order
+
+
+
+
+                                                           tp
+          reviews: data mining and knowledge discovery 1 (2011) 14–23.                   statistics of end-to-end flows, in: Proceedings of the 2007 ACM
+     [26] L. Breiman, Random forests, Machine learning 45 (2001) 5–32.                   SIGCOMM Conference on Internet Measurement, 2007, pp. 227–
+     [27] grpc, grpc, 2022 (accessed January 3, 2022). URL: https://www.grpc.            240.
+          io/.                                                                      [52] D. Ghita, H. Nguyen, M. Kurant, K. Argyraki, P. Thiran, Netscope:
+     [28] sklearn, sklearn, 2022 (accessed January 3, 2022). URL: https://               Practical network loss tomography, in: Proceedings of the 2010 IEEE
+
+
+
+
+                                                             ee
+          scikit-learn.org/.                                                             INFOCOM Conference, 2010, pp. 67–75.
+     [29] Intel, Intel tofino, 2022 (accessed January 3, 2022). URL:                [53] S. S. Ahuja, S. Ramasubramanian, M. Krunz, Srlg failure localization
+          https://www.intel.com/content/www/us/en/products/network-io/                   in optical networks, IEEE/ACM Transactions on Networking (TON)
+          programmable-ethernet-switch/tofino-series/tofino.html.                        19 (2011) 989–999.
+     [30] NTP, NTP, 2014 (accessed January 3, 2022). URL: http://www.ntp.           [54] R. N. Mysore, R. Mahajan, A. Vahdat, G. Varghese, Gestalt: Fast,
+
+
+
+
+                                                               rr
+          org/.                                                                          unified fault localization for networked systems, in: Proceedings of
+     [31] pci, pci, 2022 (accessed January 3, 2022). URL: https://pcisig.com/.           the 2014 USENIX ATC Conference, 2014, pp. 255–267.
+     [32] T. C. UCSD, Anonymized Internet trace data, 2008 (accessed Jan-           [55] N. Bartolini, T. He, H. Khamfroush, Fundamental limits of failure
+          uary 3, 2022). URL: https://www.caida.org/data/passive/passive_                identifiability by boolean network tomography, in: Proceedings of
+          dataset_download.xml.                                                          the 2017 IEEE INFOCOM Conference, 2017, pp. 324–332.
+
+
+
+
+                                                                 ev
+     [33] J. Chung, C. Gulcehre, K. Cho, Y. Bengio, Empirical evaluation of         [56] L. Ma, T. He, A. Swami, D. Towsley, K. K. Leung, Network capa-
+          gated recurrent neural networks on sequence modeling, arXiv preprint           bility in localizing node failures via end-to-end path measurements,
+          arXiv:1412.3555 (2014).                                                        IEEE/ACM Transactions on Networking (TON) 25 (2016) 434–450.
+     [34] P4, P4-16, 2022 (accessed January 3, 2022). URL: https://p4.org/          [57] S. Gontara, A. Boufaied, O. Korbaa, A unified approach for selecting
+          p4-spec/docs/P4-16-v1.0.0-spec.html.                                           probes and probing stations for fault detection and localization in com-
+     [35] bmv2, bmv2, 2022 (accessed January 3, 2022). URL: http://bmv2.                 puter networks, in: Proceedings of the 2019 IEEE SMC Conference,
+          org/.                                                                          2019, pp. 2071–2076.
+     [36] mininet, mininet, 2022 (accessed January 3, 2022). URL: http://           [58] M. Chen, A. X. Zheng, J. Lloyd, M. I. Jordan, E. Brewer, Failure
+          mininet.org/.                                                                  diagnosis using decision trees, in: Proceedings of the 2004 IEEE
+
+
+
+                                            no
+     [37] N. Telegraph, T. Corporation, Ryu network operating system, 2022
+          (accessed January 3, 2022). URL: https://github.com/faucetsdn/ryu.
+     [38] topology zoo, topology zoo, 2013 (accessed January 3, 2022). URL:
+          http://www.topology-zoo.org/.
+     [39] M. Zukerman, T. D. Neame, R. G. Addie, Internet traffic modeling
+          and future technology implications, in: Proceedings of the IEEE
+                                                                                         ICAC Conference, 2004, pp. 36–43.
+                                                                                    [59] B. Agarwal, R. Bhagwan, T. Das, S. Eswaran, V. N. Padmanabhan,
+                                                                                         G. M. Voelker, Netprints: Diagnosing home network misconfigura-
+                                                                                         tions using shared knowledge., in: Proceedings of the 2009 USENIX
+                                                                                         NSDI Conference, 2009, pp. 349–364.
+                                                                                    [60] B. Arzani, S. Ciraci, B. T. Loo, A. Schuster, G. Outhred, Taking [63,64,19,8,
+          INFOCOM 2003 Conference, 2003, pp. 587–596.                                    the blame game out of data centers operations with netpoirot, in: 65,66]
+     [40] H. Zeng, R. Mahajan, N. McKeown, G. Varghese, L. Yuan, M. Zhang,               Proceedings of the 2016 ACM SIGCOMM Conference, 2016, pp.
+
+
+                     rin
+          Measuring and troubleshooting large operational multipath networks
+          with gray box testing, Mountain Safety Res., Seattle, WA, USA, Rep.
+          MSR-TR-2015-55 (2015).
+
+
+
+                         t
+     [41] P. Bahl, R. Chandra, A. Greenberg, S. Kandula, D. A. Maltz,
+          M. Zhang, Towards highly reliable enterprise network services via
+          inference of multi-level dependencies, ACM SIGCOMM Computer
+                                                                                         440–453.
+                                                                                    [61] S. M. Srinivasan, T. Truong-Huu, M. Gurusamy, Machine learning-
+                                                                                         based link fault identification and localization in complex networks,
+                                                                                         IEEE Internet of Things Journal (IOTJ) 6 (2019) 6556–6566.
+                                                                                    [62] L. Ye, Q. Li, X. Zuo, J. Xiao, Y. Jiang, Z. Qi, C. Zhu, Puff: A pas-
+                                                                                         sive and universal learning-based framework for intra-domain failure
+          Communication Review (CCR) 37 (2007) 13–24.                                    detection, in: 2021 IEEE International Performance, Computing, and
+     [42] H. Gao, L. Zhao, H. Wang, Z. Tian, L. Nie, K. Li, Xshot: Light-                Communications Conference (IPCCC), IEEE, 2021, pp. 1–8.
+
+
+      ep  weight link failure localization using crossed probing cycles in sdn,
+          in: Proceedings of the ACM ICPP 2020 Conference, 2020, pp. 121–
+          132.
+     [43] Y. Chen, D. Bindel, R. H. Katz, Tomography-based overlay network
+          monitoring, in: Proceedings of the ACM IMC 2003 Conference, 2003,
+          pp. 216–231.
+                                                                                    [63] X. Wu, D. Turner, C.-C. Chen, D. A. Maltz, X. Yang, L. Yuan,
+                                                                                         M. Zhang, Netpilot: Automating datacenter network failure mitiga-
+                                                                                         tion, in: Proceedings of the 2012 ACM SIGCOMM Conference, 2012,
+                                                                                         pp. 419–430.
+                                                                                    [64] J. Rasley, B. Stephens, C. Dixon, E. Rozner, W. Felter, K. Agarwal,
+                                                                                         J. Carter, R. Fonseca, Planck: Millisecond-scale monitoring and
+
+
+Pr   [44] Y. Chen, D. Bindel, H. Song, R. H. Katz, An algebraic approach to
+          practical and scalable overlay network monitoring, in: Proceedings of
+          the 2004 ACM SIGCOMM Conference, 2004, pp. 55–66.
+     [45] R. R. Kompella, J. Yates, A. Greenberg, A. C. Snoeren, Ip fault
+          localization via risk modeling, IEEE Transactions on Dependable
+                                                                                         control for commodity networks, ACM SIGCOMM Computer Com-
+                                                                                         munication Review (CCR) 44 (2014) 407–418.
+                                                                                    [65] Z. Zhang, Q. Li, G. Duan, D. Zhao, J. Xiao, G. Xie, Y. Jiang,
+                                                                                         Pontus: Finding waves in data streams, Proceedings of the ACM on
+                                                                                         Management of Data (SIGMOD) 1 (2023) 1–26.
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                                        Page 13 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+                Themis: A Passive-Active Hybrid Framework with In-Network Intelligence for Lightweight Failure Localization
+
+     [66] X. Zuo, Q. Li, J. Xiao, D. Zhao, J. Yong, Drift-bottle: a lightweight
+          and distributed approach to failure localization in general networks,
+          in: Proceedings of the 18th International Conference on emerging
+          Networking EXperiments and Technologies (CoNEXT), 2022, pp.
+          337–348.
+     [67] M. Ghasemi, T. Benson, J. Rexford, Dapper: Data plane performance
+          diagnosis of tcp, in: Proceedings of the 2017 ACM SOSR Conference,
+          2017, pp. 61–74.
+     [68] A. Roy, R. Das, H. Zeng, J. Bagga, A. C. Snoeren, Understanding the
+                                                                                              iew
+          limits of passive realtime datacenter fault detection and localization,
+          IEEE/ACM Transactions on Networking (TON) 27 (2019) 2001–
+          2014.
+     [69] J. B. Leners, H. Wu, W.-L. Hung, M. K. Aguilera, M. Walfish,
+          Detecting failures in distributed systems with the falcon spy network,
+          in: Proceedings of the 2011 IEEE SOSP Conference, 2011, pp. 279–
+          294.
+                                                                                                  ed
+     [70] T. Gupta, J. B. Leners, M. K. Aguilera, M. Walfish, Improving avail-
+
+
+
+
+                                                            tp
+          ability in distributed systems with failure informers, in: Proceedings
+          of the 2013 USENIX NSDI Conference, 2013, pp. 427–441.
+     [71] J. B. Leners, T. Gupta, M. K. Aguilera, M. Walfish, Taming un-
+          certainty in distributed systems with help from the network, in:
+          Proceedings of the 2015 EuroSys Conference, 2015, pp. 320–335.
+
+
+
+
+                                                              ee
+     [72] M. Moshref, M. Yu, R. Govindan, A. Vahdat, Trumpet: Timely and
+          precise triggers in data centers, in: Proceedings of the 2016 ACM
+          SIGCOMM Conference, 2016, pp. 129–143.
+     [73] P. Tammana, R. Agarwal, M. Lee, Simplifying datacenter network
+          debugging with pathdump, in: Proceedings of the 2016 USENIX
+
+
+
+
+                                                                rr
+          OSDI Conference, 2016, pp. 233–248.
+     [74] P. Tammana, R. Agarwal, M. Lee, Distributed network monitoring
+          and debugging with switchpointer, in: Proceedings of the 2018
+          USENIX NSDI Conference, 2018, pp. 453–456.
+
+
+
+
+                                                                  ev
+     Qing Li received the B.S. degree in computer science and technology from
+     the Dalian University of Technology, Dalian, China, in 2008, and the Ph.D.
+     degree in computer science and technology from Tsinghua University,
+     Beijing, China, in 2013. He is currently an Associate Researcher with the
+     Peng Cheng Laboratory, Shenzhen, China. His research interests include
+     network function virtualization, in-network caching/computing, intelligent
+     self-running networks, and edge computing.
+     Jingyu Xiao received the B.S. degree (2021) from Wuhan University,
+     Wuhan, China. Currently, he is an M.S. student at Tsinghua Shenzhen In-
+
+
+                                             no
+     ternational Graduate School. His research interests include network failure
+     localization, programmable data planes and AI for networks, etc.
+     Dan Zhao is currently an assistant researcher with Peng Cheng Labora-
+     tory, Shenzhen, China. She was a Postdoctoral Researcher with School of
+     Electronic Engineering, Dublin City University and with School of Com-
+     puting, National College of Ireland. Dr Dan Zhao obtained her bachelor’s
+     degree from Beijing University of Posts and Telecommunications in 2011,
+
+
+
+                      rin
+     majored in Telecommunications. In 2015, she graduated from Queen Mary
+     University of London with a Ph.D. degree in Electronic Engineering.
+     Xudong Zuo received the B.S. degree in mathematics from Nanjing Uni-
+
+
+                          t
+     versity in 2018. He is currently an M.S. student at Tsinghua Shenzhen
+     International Graduate School. His research interests include programmable
+     switches and failure detection and localization in networks.
+     Wenxin Tang is currently pursuing his B.S. degree at Jilin University in
+
+
+      ep
+     China. His academic interests include knowledge distillation, graph neural
+     networks, and programmable data planes.
+     Yong Jiang received the B.S. and Ph.D. degrees from Tsinghua University,
+     Beijing, China, in 1998 and 2002, respectively. He is currently a Full Pro-
+     fessor with the Division of Information Science and Technology, Tsinghua
+
+
+Pr   Shenzhen International Graduate School, Shenzhen, China, and the Peng
+     Cheng Laboratory, Department of Mathematics and Theories, Shenzhen.
+     He mainly focuses on the future Internet architecture, the Internet of Things,
+     edge computing, and AI for networks.
+
+
+
+
+     Q.Li et al.: Preprint submitted to Elsevier                                                                      Page 14 of 14
+
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=4604412
+

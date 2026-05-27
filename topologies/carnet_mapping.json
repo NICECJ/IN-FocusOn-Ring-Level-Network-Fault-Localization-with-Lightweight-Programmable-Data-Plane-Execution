@@ -1,0 +1,266 @@
+{
+  "s1": {
+    "internal": true,
+    "label": "Stara Gradnifska",
+    "topology_zoo_id": 0,
+    "type": "Smaller Centre"
+  },
+  "s10": {
+    "internal": false,
+    "label": "GEANT",
+    "topology_zoo_id": 9,
+    "type": null
+  },
+  "s11": {
+    "internal": true,
+    "label": "Hvar",
+    "topology_zoo_id": 10,
+    "type": "Smaller Centre"
+  },
+  "s12": {
+    "internal": true,
+    "label": "Dubrovnik",
+    "topology_zoo_id": 11,
+    "type": "Larger University Centre"
+  },
+  "s13": {
+    "internal": true,
+    "label": "Rovinj",
+    "topology_zoo_id": 12,
+    "type": "Smaller Centre"
+  },
+  "s14": {
+    "internal": true,
+    "label": "Visnjan",
+    "topology_zoo_id": 13,
+    "type": "Smaller Centre"
+  },
+  "s15": {
+    "internal": true,
+    "label": "Opatija",
+    "topology_zoo_id": 14,
+    "type": "Smaller Centre"
+  },
+  "s16": {
+    "internal": true,
+    "label": "Porec",
+    "topology_zoo_id": 15,
+    "type": "Smaller Centre"
+  },
+  "s17": {
+    "internal": true,
+    "label": "Buje",
+    "topology_zoo_id": 16,
+    "type": "Smaller Centre"
+  },
+  "s18": {
+    "internal": true,
+    "label": "Zadar",
+    "topology_zoo_id": 17,
+    "type": "Larger University Centre"
+  },
+  "s19": {
+    "internal": true,
+    "label": "Zenumik D",
+    "topology_zoo_id": 18,
+    "type": "Smaller Centre"
+  },
+  "s2": {
+    "internal": true,
+    "label": "Kutina",
+    "topology_zoo_id": 1,
+    "type": "Smaller Centre"
+  },
+  "s20": {
+    "internal": true,
+    "label": "Knin",
+    "topology_zoo_id": 19,
+    "type": "Smaller Centre"
+  },
+  "s21": {
+    "internal": true,
+    "label": "Trogic",
+    "topology_zoo_id": 20,
+    "type": "Smaller Centre"
+  },
+  "s22": {
+    "internal": true,
+    "label": "Pucisca",
+    "topology_zoo_id": 21,
+    "type": "Smaller Centre"
+  },
+  "s23": {
+    "internal": true,
+    "label": "Solin",
+    "topology_zoo_id": 22,
+    "type": "Smaller Centre"
+  },
+  "s24": {
+    "internal": true,
+    "label": "Sibenik",
+    "topology_zoo_id": 23,
+    "type": "Smaller Centre"
+  },
+  "s25": {
+    "internal": true,
+    "label": "Pula",
+    "topology_zoo_id": 24,
+    "type": "Larger University Centre"
+  },
+  "s26": {
+    "internal": true,
+    "label": "M. Losinj",
+    "topology_zoo_id": 25,
+    "type": "Smaller Centre"
+  },
+  "s27": {
+    "internal": true,
+    "label": "Rijeka",
+    "topology_zoo_id": 26,
+    "type": "Larger University Centre"
+  },
+  "s28": {
+    "internal": true,
+    "label": "Split",
+    "topology_zoo_id": 27,
+    "type": "Larger University Centre"
+  },
+  "s29": {
+    "internal": true,
+    "label": "Cakovec",
+    "topology_zoo_id": 28,
+    "type": "Smaller Centre"
+  },
+  "s3": {
+    "internal": true,
+    "label": "Slavonski",
+    "topology_zoo_id": 2,
+    "type": "Smaller Centre"
+  },
+  "s30": {
+    "internal": false,
+    "label": "GEANT",
+    "topology_zoo_id": 29,
+    "type": null
+  },
+  "s31": {
+    "internal": true,
+    "label": "Gospic",
+    "topology_zoo_id": 30,
+    "type": "Smaller Centre"
+  },
+  "s32": {
+    "internal": true,
+    "label": "Otocac",
+    "topology_zoo_id": 31,
+    "type": "Smaller Centre"
+  },
+  "s33": {
+    "internal": true,
+    "label": "Vinkovci",
+    "topology_zoo_id": 32,
+    "type": "Smaller Centre"
+  },
+  "s34": {
+    "internal": false,
+    "label": "BIHarnet",
+    "topology_zoo_id": 33,
+    "type": null
+  },
+  "s35": {
+    "internal": true,
+    "label": "Vukovar",
+    "topology_zoo_id": 34,
+    "type": "Smaller Centre"
+  },
+  "s36": {
+    "internal": true,
+    "label": "Dakovo",
+    "topology_zoo_id": 35,
+    "type": "Smaller Centre"
+  },
+  "s37": {
+    "internal": true,
+    "label": "Zagreb",
+    "topology_zoo_id": 36,
+    "type": "Larger University Centre"
+  },
+  "s38": {
+    "internal": true,
+    "label": "Zabresic",
+    "topology_zoo_id": 37,
+    "type": "Smaller Centre"
+  },
+  "s39": {
+    "internal": true,
+    "label": "Samobor",
+    "topology_zoo_id": 38,
+    "type": "Smaller Centre"
+  },
+  "s4": {
+    "internal": true,
+    "label": "Pozega",
+    "topology_zoo_id": 3,
+    "type": "Smaller Centre"
+  },
+  "s40": {
+    "internal": true,
+    "label": "Varazdin",
+    "topology_zoo_id": 39,
+    "type": "Smaller Centre"
+  },
+  "s41": {
+    "internal": true,
+    "label": "Krizevci",
+    "topology_zoo_id": 40,
+    "type": "Smaller Centre"
+  },
+  "s42": {
+    "internal": true,
+    "label": "Bjelovar",
+    "topology_zoo_id": 41,
+    "type": "Smaller Centre"
+  },
+  "s43": {
+    "internal": true,
+    "label": "Virovitica",
+    "topology_zoo_id": 42,
+    "type": "Smaller Centre"
+  },
+  "s44": {
+    "internal": true,
+    "label": "Osijek",
+    "topology_zoo_id": 43,
+    "type": "Larger University Centre"
+  },
+  "s5": {
+    "internal": true,
+    "label": "Gorica",
+    "topology_zoo_id": 4,
+    "type": "Smaller Centre"
+  },
+  "s6": {
+    "internal": true,
+    "label": "Karlovac",
+    "topology_zoo_id": 5,
+    "type": "Smaller Centre"
+  },
+  "s7": {
+    "internal": true,
+    "label": "Sisak",
+    "topology_zoo_id": 6,
+    "type": "Smaller Centre"
+  },
+  "s8": {
+    "internal": true,
+    "label": "Petrinja",
+    "topology_zoo_id": 7,
+    "type": "Smaller Centre"
+  },
+  "s9": {
+    "internal": true,
+    "label": "Jastrebarsko",
+    "topology_zoo_id": 8,
+    "type": "Smaller Centre"
+  }
+}

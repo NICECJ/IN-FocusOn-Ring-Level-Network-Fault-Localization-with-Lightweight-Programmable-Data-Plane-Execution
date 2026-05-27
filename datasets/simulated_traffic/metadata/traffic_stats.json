@@ -1,0 +1,200 @@
+[
+  {
+    "bytes_on_disk": 12800,
+    "bytes_uncompressed": 12800,
+    "capture_type": "pcapng",
+    "compressed": 0,
+    "file": "200722_tcp_anon.pcapng",
+    "linktype": 1,
+    "packet_count": 35
+  },
+  {
+    "bytes_on_disk": 1627,
+    "bytes_uncompressed": 1627,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "DHCPv6.pcap",
+    "linktype": 1,
+    "packet_count": 12
+  },
+  {
+    "bytes_on_disk": 3851,
+    "bytes_uncompressed": 3851,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "NTP_sync.pcap",
+    "linktype": 1,
+    "packet_count": 32
+  },
+  {
+    "bytes_on_disk": 766,
+    "bytes_uncompressed": 1911,
+    "capture_type": "pcap",
+    "compressed": 1,
+    "file": "bgp.pcap.gz",
+    "linktype": 1,
+    "packet_count": 20
+  },
+  {
+    "bytes_on_disk": 2530,
+    "bytes_uncompressed": 11792,
+    "capture_type": "pcap",
+    "compressed": 1,
+    "file": "dhcp-and-dyndns.pcap.gz",
+    "linktype": 1,
+    "packet_count": 76
+  },
+  {
+    "bytes_on_disk": 1400,
+    "bytes_uncompressed": 1400,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "dhcp.pcap",
+    "linktype": 1,
+    "packet_count": 4
+  },
+  {
+    "bytes_on_disk": 1588,
+    "bytes_uncompressed": 8044,
+    "capture_type": "pcapng",
+    "compressed": 1,
+    "file": "dns-icmp.pcapng.gz",
+    "linktype": 1,
+    "packet_count": 33
+  },
+  {
+    "bytes_on_disk": 4338,
+    "bytes_uncompressed": 4338,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "dns.cap",
+    "linktype": 1,
+    "packet_count": 38
+  },
+  {
+    "bytes_on_disk": 25803,
+    "bytes_uncompressed": 25803,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "http.cap",
+    "linktype": 1,
+    "packet_count": 43
+  },
+  {
+    "bytes_on_disk": 5180,
+    "bytes_uncompressed": 5180,
+    "capture_type": "pcapng",
+    "compressed": 0,
+    "file": "http2-16-ssl.pcapng",
+    "linktype": 1,
+    "packet_count": 24
+  },
+  {
+    "bytes_on_disk": 1707,
+    "bytes_uncompressed": 1707,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "http_gzip.cap",
+    "linktype": 1,
+    "packet_count": 10
+  },
+  {
+    "bytes_on_disk": 2579084,
+    "bytes_uncompressed": 2579084,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "iperf-mptcp-0-0.pcap",
+    "linktype": 9,
+    "packet_count": 2560
+  },
+  {
+    "bytes_on_disk": 11940,
+    "bytes_uncompressed": 420000,
+    "capture_type": "pcapng",
+    "compressed": 1,
+    "file": "iperf3-udp.pcapng.gz",
+    "linktype": 1,
+    "packet_count": 314
+  },
+  {
+    "bytes_on_disk": 2990,
+    "bytes_uncompressed": 2990,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "ipv4frags.pcap",
+    "linktype": 1,
+    "packet_count": 3
+  },
+  {
+    "bytes_on_disk": 5644,
+    "bytes_uncompressed": 5644,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "mpls-basic.cap",
+    "linktype": 1,
+    "packet_count": 58
+  },
+  {
+    "bytes_on_disk": 3659,
+    "bytes_uncompressed": 24888,
+    "capture_type": "pcap",
+    "compressed": 1,
+    "file": "nfsv3.pcap.gz",
+    "linktype": 1,
+    "packet_count": 128
+  },
+  {
+    "bytes_on_disk": 8831,
+    "bytes_uncompressed": 119740,
+    "capture_type": "pcapng",
+    "compressed": 1,
+    "file": "openflow_v1.3_messages.pcapng.gz",
+    "linktype": 1,
+    "packet_count": 174
+  },
+  {
+    "bytes_on_disk": 3922,
+    "bytes_uncompressed": 3922,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "ospf.cap",
+    "linktype": 1,
+    "packet_count": 31
+  },
+  {
+    "bytes_on_disk": 198831,
+    "bytes_uncompressed": 198831,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "sip-rtp-g711.pcap",
+    "linktype": 1,
+    "packet_count": 852
+  },
+  {
+    "bytes_on_disk": 142032,
+    "bytes_uncompressed": 142032,
+    "capture_type": "pcapng",
+    "compressed": 0,
+    "file": "smb-on-windows-10.pcapng",
+    "linktype": 1,
+    "packet_count": 1000
+  },
+  {
+    "bytes_on_disk": 118965,
+    "bytes_uncompressed": 118965,
+    "capture_type": "pcap",
+    "compressed": 0,
+    "file": "tcp-ecn-sample.pcap",
+    "linktype": 1,
+    "packet_count": 479
+  },
+  {
+    "bytes_on_disk": 23846,
+    "bytes_uncompressed": 144457,
+    "capture_type": "pcap",
+    "compressed": 1,
+    "file": "vlan.cap.gz",
+    "linktype": 1,
+    "packet_count": 395
+  }
+]
